@@ -9,19 +9,29 @@ jobs:
   ios:
     runs-on: macos-15
     timeout-minutes: 45
+    env:
+      HAS_KEY: ${{ secrets.ASC_KEY_ID != '' }}
     steps:
+      - name: Check Apple key
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::Apple API key secrets not set yet - skipping TestFlight upload"
+
       - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
 
       - uses: actions/setup-node@v4
+        if: env.HAS_KEY == 'true'
         with:
           node-version: 22
 
       - name: Install & sync web assets
+        if: env.HAS_KEY == 'true'
         run: |
           npm ci
           npx cap sync ios
 
       - name: Write App Store Connect key
+        if: env.HAS_KEY == 'true'
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -30,6 +40,7 @@ jobs:
           echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
 
       - name: Archive
+        if: env.HAS_KEY == 'true'
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -46,6 +57,7 @@ jobs:
             archive
 
       - name: Upload to TestFlight
+        if: env.HAS_KEY == 'true'
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
