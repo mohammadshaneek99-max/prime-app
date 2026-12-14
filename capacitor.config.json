@@ -1,0 +1,9 @@
+{
+  "appId": "com.mohammadshaneek.primecinemas",
+  "appName": "Prime Cinemas",
+  "webDir": "www",
+  "backgroundColor": "#0E0E10",
+  "ios": { "contentInset": "never", "backgroundColor": "#0E0E10", "scrollEnabled": false },
+  "android": { "backgroundColor": "#0E0E10" },
+  "plugins": { "SplashScreen": { "launchShowDuration": 0, "backgroundColor": "#0E0E10" } }
+}
