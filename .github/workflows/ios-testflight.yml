@@ -3,6 +3,7 @@ name: iOS → TestFlight
 on:
   push:
     branches: [main]
+    paths-ignore: ['www/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 concurrency:

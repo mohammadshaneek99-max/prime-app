@@ -3,7 +3,23 @@
   "appName": "Prime Cinemas",
   "webDir": "www",
   "backgroundColor": "#0E0E10",
-  "ios": { "contentInset": "never", "backgroundColor": "#0E0E10", "scrollEnabled": false },
-  "android": { "backgroundColor": "#0E0E10" },
-  "plugins": { "SplashScreen": { "launchShowDuration": 0, "backgroundColor": "#0E0E10" } }
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0E0E10",
+    "scrollEnabled": false
+  },
+  "android": {
+    "backgroundColor": "#0E0E10"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "backgroundColor": "#0E0E10"
+    }
+  },
+  "server": {
+    "url": "https://mohammadshaneek99-max.github.io/prime-app/",
+    "errorPath": "offline.html",
+    "cleartext": false
+  }
 }
