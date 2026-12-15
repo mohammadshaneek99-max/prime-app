@@ -15,6 +15,8 @@ IMG.update({k:du(A1/'img'/f'{k}.png') for k in ['popcorn','drink','burger','comb
 I2=A/'img2'
 for k,f in {'lobby':'lobby_on.jpg','floor2':'floor2.jpg','corridor':'corridor.jpg','lobby_on':'lobby2_on.jpg','lobby_off':'lobby2_off.jpg','counter2':'counter.jpg'}.items():
     IMG[k]='data:image/jpeg;base64,'+base64.b64encode((I2/f).read_bytes()).decode()
+G=A/'g'
+IMG.update({'lobby':du(I2/'lobby2_on.jpg',84,1080),'floor2':du(G/'corridor.jpg',84),'corridor':du(G/'corridor.jpg',84),'hall':du(G/'hall.jpg',84),'diamond':du(G/'hall.jpg',84),'snackimg':du(G/'snacks.jpg',84),'living':du(G/'living.jpg',84)})
 LAY=json.loads((I2/'layers2.json').read_text())
 SIGNS=''.join(f'<img class="sg" data-g="{k.split("_")[0]}" alt="" src="data:image/png;base64,'+base64.b64encode((I2/f'sg2_{k}.png').read_bytes()).decode()+f'" style="left:{v[0]}%;top:{v[1]}%;width:{v[2]-v[0]}%;height:{v[3]-v[1]}%">' for k,v in LAY.items())
 IMG['overview']=du(demo/'overview.png',88)

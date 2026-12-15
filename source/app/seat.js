@@ -147,3 +147,11 @@ export function resetSeats() { selected.clear(); focus = null; view.classList.re
 export function relayout() { layout(); }
 $('#mapimg').onload = layout; layout(); paint(); sheet();
 window.__t = { tap: id => tap(byId[id]), sit: id => sit(byId[id]), nb: d => neighbour(d), look: (y, p) => { tgt.yaw = y; tgt.pitch = p; } };
+export function bestSeat() {
+  const xs = seats.map(s => s.px[0]), ys = seats.map(s => s.px[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = Math.min(...ys) + (Math.max(...ys) - Math.min(...ys)) * 0.62;
+  const free = seats.filter(s => !s.taken).sort((a, b) => Math.hypot(a.px[0] - cx, (a.px[1] - cy) * 1.4) - Math.hypot(b.px[0] - cx, (b.px[1] - cy) * 1.4));
+  const f = free[0]; if (!f) return;
+  tap(f); if (!selected.has(f.id)) setTimeout(() => tap(f), 420);
+  return f;
+}

@@ -370,8 +370,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .scr.place>*{position:relative;z-index:1}
 .scr.place>.scroll{position:absolute}.scr.place>.dock{position:absolute;z-index:30}
 .scr.place .grp,.scr.place .homeoffer,.scr.place .rev,.scr.place .dates div,.scr.place .times div,.scr.place .seg{backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
-#scr-search{--place:url(j/p07.jpg)}#scr-snacks{--place:url(j/04.jpg)}#scr-checkout{--place:url(j/p04.jpg)}#scr-ticket{--place:url(j/p10.jpg)}
-#scr-athome{--place:url(j/p06.jpg)}#scr-tickets{--place:url(j/p09.jpg)}#scr-profile{--place:url(j/p03.jpg)}
+#scr-search{--place:url(g/corridor.jpg)}#scr-snacks{--place:url(g/snacks.jpg)}#scr-checkout{--place:url(g/hall.jpg)}#scr-ticket{--place:url(g/corridor.jpg)}
+#scr-athome{--place:none}#scr-tickets{--place:url(g/hall.jpg)}#scr-profile{--place:url(g/corridor.jpg)}
 /* ===== home: cinematic scroll journey ===== */
 .jour{position:relative}
 .jour .jst{position:sticky;top:0;height:var(--vh,100vh);overflow:hidden;background:#000}
@@ -618,6 +618,98 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .playroute .pi svg{width:22px;height:22px;fill:#fff}
 .playroute b{position:absolute;z-index:1;bottom:12px;right:14px;font-size:15px}
 .playroute span{position:absolute;z-index:1;bottom:13px;left:14px;font-size:12px;color:rgba(255,255,255,.75);font-family:Inter}
+
+/* ===== redesign: home hero ===== */
+#heroes,#heroDots{display:none!important}
+#jour{position:relative;height:calc(100vh - 40px);height:calc(100dvh - 40px);min-height:600px;overflow:hidden;background:#000}
+#jour .hh{position:absolute;inset:0;background-size:cover;animation:hhin 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hhin{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
+#jour .hhf{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 22%,rgba(10,10,11,0) 42%,rgba(10,10,11,.78) 70%,#0A0A0B 100%)}
+#jour .hhc{position:absolute;left:0;right:0;bottom:28px;padding:0 20px;animation:hcin .9s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes hcin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+#jour .hk{font-size:13px;color:rgba(255,255,255,.72);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+#jour .hk::before{content:"";width:18px;height:1px;background:#C9A45C}
+#jour h1{font-size:44px;line-height:1.25;font-weight:700;margin:0;letter-spacing:0}
+#jour .hen{font-family:Inter,sans-serif;font-size:14px;color:rgba(255,255,255,.6);margin-top:2px;direction:ltr;text-align:right}
+#jour .hm{display:flex;gap:10px;align-items:center;font-size:13px;color:rgba(255,255,255,.78);margin-top:12px}
+#jour .hm .age{border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:1px 6px;font-family:Inter;font-size:11px}
+#jour .hb{display:flex;gap:10px;margin-top:18px}#jour .hb .btn{flex:1;height:50px;font-size:16px}
+#jour .btn.ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#jour .hgang{margin-top:14px;width:100%;background:none;border:0;color:rgba(255,255,255,.75);font:500 13px inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+#jour .hgang .i{width:16px;height:16px}
+#scr-home .topbar{position:absolute;top:0;left:0;right:0;z-index:6;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+#scr-home .st-top{display:none}
+.mcard.soon{position:relative}.mcard.soon .wl{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-style:normal;font-size:12px;color:var(--t2);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:4px 10px}
+.mcard.soon .wl .i{width:13px;height:13px}.mcard.soon.on .wl{color:#C9A45C;border-color:rgba(201,164,92,.5)}
+.poster .pt{font-family:Inter,sans-serif!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:none!important;font-size:13px;bottom:7%!important;padding:0 8px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.poster::after{background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 38%)!important}
+.scr.place::before{background:linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,.82) 30%,rgba(10,10,11,.95) 58%,#0A0A0B 100%),var(--place) center 30%/cover no-repeat!important}
+
+/* ===== redesign: at home (Netflix style) ===== */
+#scr-athome .homehero{height:560px}
+#scr-athome .homehero::after{background:linear-gradient(180deg,rgba(10,10,11,.35) 0%,rgba(10,10,11,0) 25%,rgba(10,10,11,.7) 66%,#0A0A0B 100%)}
+#scr-athome .homehero .in{bottom:20px;left:20px;right:20px}
+#scr-athome .homehero h2{font-size:38px;line-height:1.25;font-weight:700;margin:8px 0 0;font-family:inherit;letter-spacing:0;text-transform:none}
+#scr-athome .homehero .hen{font-family:Inter;font-size:13px;color:rgba(255,255,255,.6);direction:ltr;text-align:right}
+#scr-athome .homehero .sub{color:rgba(255,255,255,.78);margin-top:10px;font-size:13px}
+#scr-athome .homehero .tag i{background:#C9A45C}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ahrow{margin-top:26px}.ahrow h3{font-size:18px;font-weight:600;margin:0 20px 12px}
+.ahrow .hs{display:flex;gap:10px;overflow-x:auto;padding:0 20px;scrollbar-width:none}.ahrow .hs::-webkit-scrollbar{display:none}
+.ahrow .it{flex:none;width:118px;cursor:pointer}.ahrow .it .poster{border-radius:8px}
+.ahrow .it b{display:block;font-size:13px;font-weight:500;margin-top:8px}.ahrow .it span{display:block;font-size:12px;color:var(--t3)}
+.ahrow .it .pr{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:6px;overflow:hidden}.ahrow .it .pr i{display:block;height:100%;background:var(--red)}
+.ahrow.ahtop .it{width:168px;display:flex;align-items:flex-end;direction:rtl}
+.ahrow.ahtop .it .n{font-family:Inter;font-weight:700;font-size:96px;line-height:.8;color:#0A0A0B;-webkit-text-stroke:2px rgba(255,255,255,.55);margin-left:-14px;z-index:1;position:relative}
+.ahrow.ahtop .it .poster{width:112px;flex:none}
+.ahrow .soonp{font-size:11px;color:#C9A45C}
+.ahhow{display:flex;gap:8px;margin:30px 20px 0}.ahhow div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;color:var(--t2);padding:14px 6px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.ahhow .i{width:20px;height:20px;color:#C9A45C}
+
+/* ===== feature pack ===== */
+.bestseat{position:absolute;z-index:40;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 112px);height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(201,164,92,.45);background:rgba(12,12,13,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#E9D3A4;font:500 13px inherit;font-family:inherit;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bestseat .i{width:15px;height:15px}
+.fov{position:absolute;inset:0;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(6,6,7,0);pointer-events:none;opacity:0;transition:opacity .35s,background .35s}
+.fov.on{opacity:1;pointer-events:auto;background:rgba(6,6,7,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fov>.btn{width:100%;max-width:340px;height:48px}.fcap{font-size:13px;color:var(--t2);text-align:center;line-height:1.7;max-width:320px;margin:0}
+.lock{width:300px;height:420px;border-radius:36px;background:linear-gradient(180deg,#1b1410,#0b0908) ;border:1px solid rgba(255,255,255,.08);position:relative;padding:54px 14px 0;text-align:center;overflow:hidden}
+.lock .lt1{font-size:14px;color:rgba(255,255,255,.7)}.lock .lt2{font-family:Inter;font-size:64px;font-weight:600;line-height:1.1}
+.lock .la{margin-top:22px;text-align:start;background:rgba(40,36,34,.75);border-radius:22px;padding:12px 14px;backdrop-filter:blur(20px)}
+.lock .lah{display:flex;justify-content:space-between;align-items:center;font-size:12px}.lock .lah b{font-family:Mich;letter-spacing:3px;font-weight:400;font-size:11px}.lock .lah span{color:#E9D3A4}
+.lock .lab{display:flex;justify-content:space-between;margin-top:10px}.lock .lab small{display:block;font-size:10px;color:rgba(255,255,255,.5)}.lock .lab b{font-family:Inter;font-size:15px;font-weight:600}
+.lock .lap{height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}.lock .lap i{display:block;height:100%;background:#C9A45C}
+.lock .lan{font-size:11px;color:rgba(255,255,255,.6);margin-top:8px}
+.lock .island{position:absolute;top:12px;left:50%;transform:translateX(-50%);height:30px;padding:0 14px;border-radius:15px;background:#000;display:flex;align-items:center;gap:8px;font-family:Inter;font-size:12px;color:#E9D3A4}
+.lock .island .dot{width:7px;height:7px;border-radius:50%;background:#D7262B}
+.watch{position:relative;z-index:2;width:120px;height:142px;border-radius:34px;background:#111;border:6px solid #2a2a2c;display:grid;place-items:center;margin-top:-130px;margin-right:-210px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.watch .wf{text-align:center}.watch .wf b{font-family:Mich;font-weight:400;font-size:9px;letter-spacing:2px;color:#E9D3A4}.watch .wq{width:62px;height:62px;margin:6px auto;border-radius:6px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px;border:4px solid #fff}.watch span{font-size:9px;color:rgba(255,255,255,.7);font-family:Inter}
+.cam{width:300px;height:430px;border-radius:24px;overflow:hidden;position:relative;background:#000}.cam .camimg{position:absolute;inset:40px 50px;background-size:cover;border-radius:4px;filter:brightness(.85)}
+.cam .frame{position:absolute;inset:30px 40px}.cam .frame i{position:absolute;width:28px;height:28px;border:3px solid #fff;transition:all .5s}
+.cam .frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.cam .frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}.cam .frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.cam .frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+#scanOv.found .cam .frame i{border-color:#C9A45C}
+.cam .scanl{position:absolute;left:40px;right:40px;top:30px;height:2px;background:#C9A45C;animation:scl 1.6s ease-in-out;opacity:0}@keyframes scl{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(370px)}}
+.cam .scanres{position:absolute;left:12px;right:12px;bottom:12px;padding:14px;border-radius:16px;background:rgba(18,18,20,.86);backdrop-filter:blur(16px);transform:translateY(130%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#scanOv.found .scanres{transform:none}.cam .scanres b{display:block;font-size:18px}.cam .scanres span{font-size:12px;color:var(--t2)}
+.giftc{width:100%;max-width:340px}.gcard{height:190px;border-radius:18px;padding:18px;background:linear-gradient(135deg,#3a0d10,#120607 70%);border:1px solid rgba(201,164,92,.35);position:relative}
+.gcard b{font-family:Mich;font-weight:400;letter-spacing:4px;font-size:14px;color:#E9D3A4}.gcard span{display:block;font-size:13px;color:rgba(255,255,255,.7);margin-top:4px}.gcard .gv{position:absolute;bottom:34px;right:18px;font-size:34px;font-weight:600}.gcard small{position:absolute;bottom:16px;right:18px;color:rgba(255,255,255,.6);font-size:12px}
+.gopts{display:flex;gap:8px;margin:14px 0}.gopts div{flex:1;text-align:center;padding:10px 0;border-radius:12px;background:rgba(255,255,255,.06);font-size:14px}.gopts div.on{background:rgba(201,164,92,.18);color:#E9D3A4;box-shadow:inset 0 0 0 1px rgba(201,164,92,.5)}
+#gMsg{width:100%;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font:inherit;font-size:14px}
+.wrap{width:100%;max-width:360px;height:100%;max-height:640px;border-radius:22px;background:radial-gradient(120% 70% at 50% 0%,#3a0d10 0%,#0A0A0B 70%);display:flex;flex-direction:column;padding:18px}
+.wrap .wbar{display:flex;gap:4px}.wrap .wbar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}.wrap .wbar i.on{background:#fff}
+.wrap .wsl{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}.wrap .wsl small{font-size:16px;color:rgba(255,255,255,.7)}.wrap .wsl b{font-size:56px;font-weight:700;line-height:1.3;margin:8px 0}.wrap .wsl span{font-size:15px;color:rgba(255,255,255,.75);line-height:1.7}
+.wrap .wbt{display:flex;flex-direction:column;gap:8px}.wrap .wbt .btn{height:48px}
+.siri{width:100%;max-width:340px;text-align:center}.siri .orb{width:90px;height:90px;margin:0 auto 14px;border-radius:50%;background:conic-gradient(from 0deg,#D7262B,#C9A45C,#7a1418,#D7262B);filter:blur(1px);animation:orb 3s linear infinite}@keyframes orb{to{transform:rotate(1turn)}}
+.siri p{font-size:17px;margin:0 0 14px}.siri .sres{border-radius:16px;background:rgba(255,255,255,.06);padding:14px;text-align:start}.siri .sres b{display:block;font-size:17px}.siri .sres span{display:block;font-size:12px;color:var(--t2);margin:4px 0 10px}
+.cty{width:100%;max-width:340px}.cty h4{font-size:20px;margin:0 0 12px;text-align:center}.cty .cel{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:8px}.cty .cel b{display:block;font-size:16px}.cty .cel span{font-size:12px;color:var(--t2)}
+.cty .cel i{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3)}.cty .cel.on i{border:6px solid #D7262B}
+.tier{margin:14px 16px 0;padding:16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.tier .trow{display:flex;justify-content:space-between;align-items:flex-end}.tier small{font-size:12px;color:var(--t2)}.tier b{display:block;font-size:20px;color:#E9D3A4}.tier .tnext{font-size:12px;color:var(--t2)}
+.tier .tbar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin:12px 0 14px;overflow:hidden}.tier .tbar i{display:block;height:100%;background:#C9A45C}
+.tier .badges{display:flex;gap:8px}.tier .badges div{flex:1;text-align:center}.tier .badges span{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:rgba(201,164,92,.12);color:#E9D3A4}.tier .badges .i{width:20px;height:20px}.tier .badges small{font-size:11px}
+.tier .bday{margin-top:14px;font-size:12px;color:var(--t2);display:flex;gap:6px;align-items:center}.tier .bday .i{width:15px;height:15px;color:#E9D3A4}
+#tourBar{position:fixed;z-index:200;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(14,14,16,.92);border:1px solid rgba(201,164,92,.4);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:translateY(-140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#tourBar.on{transform:none}#tourBar span{font-family:Inter;font-size:11px;color:#C9A45C}#tourBar b{flex:1;font-size:13px;font-weight:500;line-height:1.5}
+#tourBar button{border:0;background:#D7262B;color:#fff;border-radius:10px;height:34px;padding:0 12px;font:600 13px inherit;font-family:inherit}#tourBar button#tEnd{background:rgba(255,255,255,.1);padding:0 8px}#tourBar .i{width:16px;height:16px}
 </style></head><body>
 <div id="intro"><div class="ccam" id="iCam"><div class="cstage" id="iStage"><img class="base" src="{{lobby_off}}" alt=""><img class="onall" id="iOn" src="{{lobby_on}}" alt="">{{signs}}</div></div>
   <div class="vig"></div><div class="vig2"></div><div class="grain"></div><div class="streak" id="iStreak"></div><div class="fade" id="iFade"></div>
@@ -637,13 +729,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
   <div class="sec"><h3>يُعرض الآن</h3><a data-tab="search">الكل</a></div>
   <div class="hscroll" id="nowRow"></div>
   <div class="sec"><h3>برايم بالبيت</h3><a data-tab="athome">استكشف</a></div>
-  <div class="home-banner" data-tab="athome"><div class="tx"><b>حضّر الفيلم بالبيت بنص سعر التذكرة</b><span>بعد ما ينزل من الصالات، شاهده 48 ساعة على موبايلك أو تلفزيونك أو كمبيوترك.</span></div><div class="im" style="background-image:url({{art_planet}})"></div></div>
+  <div class="home-banner" data-tab="athome"><div class="tx"><b>حضّر الفيلم بالبيت بنص سعر التذكرة</b><span>بعد ما ينزل من الصالات، شاهده 48 ساعة على موبايلك أو تلفزيونك أو كمبيوترك.</span></div><div class="im" style="background-image:url({{living}})"></div></div>
   <div class="sec"><h3>التجارب</h3></div>
   <div class="xps">
     <div class="ph" style="background-image:url({{diamond}})"><span class="wm" style="color:var(--gold)">DIAMOND</span><div class="lb">كراسي جلد بتتمدد<span>خدمة لحد مقعدك</span></div></div>
     <div class="ph" style="background-image:url({{hall}})"><span class="wm">PLUS</span><div class="lb">شاشة ليزر أكبر<span>صوت محيطي</span></div></div>
     <div class="ph" style="background-image:url({{floor2}})"><span class="wm">STAR</span><div class="lb">قاعة النخبة<span>جلسة خاصة</span></div></div>
-    <div class="ph" style="background-image:url({{lobby}})"><span class="wm" style="font-family:Vibes;letter-spacing:0;font-size:20px;font-weight:400;color:#E9A23B">Cine Bistro</span><div class="lb">أكل حقيقي<span>اطلب قبل ما توصل</span></div></div>
+    <div class="ph" style="background-image:url({{snackimg}})"><span class="wm" style="font-family:Vibes;letter-spacing:0;font-size:20px;font-weight:400;color:#E9A23B">Cine Bistro</span><div class="lb">أكل حقيقي<span>اطلب قبل ما توصل</span></div></div>
   </div>
   <div class="sec"><h3>جولة بالسينما</h3><a>صور من الفرع</a></div>
   <div class="hscroll" id="visitRow"></div>
@@ -703,7 +795,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 <section class="scr fwd place" id="scr-snacks"><div class="scroll" style="padding-bottom:150px">
   <div class="st-top"></div>
   <div class="nav"><div class="nb" data-back>{{i:back}}</div><div class="nt">السناكس</div><div class="nb" id="skipSn" style="font-size:15px;color:var(--t2)">تخطّى</div></div>
-  <div class="ph" style="height:150px;margin:8px 16px 0;background-image:url({{lobby}});background-position:50% 35%"><div class="lb">اطلب هسا واستلم بدون دور<span>كاونتر POPCORN · الطابق الأرضي</span></div></div>
+  <div class="ph" style="height:150px;margin:8px 16px 0;background-image:url({{snackimg}});background-position:50% 45%"><div class="lb">اطلب هسا واستلم بدون دور<span>كاونتر POPCORN · الطابق الأرضي</span></div></div>
   <div class="sec" style="margin-top:20px"><h3>طريقة الاستلام</h3></div>
   <div class="grp" id="modeGrp">
     <div class="cell on" data-m="pick"><div class="radio"></div><div class="tx"><b>استلام من الكاونتر</b><span>جاهز باسمك قبل الفيلم بـ 15 دقيقة</span></div></div>
@@ -753,21 +845,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 <!-- ================= AT HOME ================= -->
 <section class="scr fwd place" id="scr-athome"><div class="scroll">
   <div class="homehero" id="ahHero"><div class="in">
-    <div class="tag"><i></i>برايم بالبيت</div><h2 id="ahTitle"></h2>
-    <div class="sub" id="ahMeta" style="color:rgba(255,255,255,.8)"></div>
-    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn pri" id="ahRent" style="flex:1.3"></button><button class="btn sec2" id="ahTrailer" style="flex:1">{{i:play}} الإعلان</button></div>
+    <div class="tag"><i></i>برايم بالبيت</div><h2 id="ahTitle"></h2><div class="hen" id="ahEn"></div>
+    <div class="sub" id="ahMeta"></div>
+    <div style="display:flex;gap:10px;margin-top:16px"><button class="btn pri" id="ahRent" style="flex:1.3;height:50px"></button><button class="btn ghost" id="ahTrailer" style="flex:1;height:50px">{{i:play}} الإعلان</button></div>
   </div></div>
-  <div class="sec"><h3>كيف بتشتغل؟</h3></div>
-  <div class="how">
-    <div>{{i:tag}}<b>نص سعر التذكرة</b><span>إيجار لمدة 48 ساعة</span></div>
-    <div>{{i:tv}}<b>أي شاشة</b><span>موبايل، تلفزيون، كمبيوتر</span></div>
-    <div>{{i:download}}<b>بدون نت</b><span>نزّله وشاهده وين ما كنت</span></div>
-  </div>
-  <div class="sec"><h3>مكتبتي</h3></div>
-  <div class="grp" id="lib"></div>
-  <div class="sec"><h3>متوفر للإيجار</h3></div>
-  <div class="grp" id="rentList"></div>
-  <div class="p16 cap" style="margin-top:14px;line-height:1.7">الأفلام بتنزل على برايم بالبيت بعد انتهاء عرضها بالصالات، حسب اتفاقيات التوزيع.</div>
+  <div id="ahRows"></div>
+  <div class="ahhow"><div>{{i:tag}}<span>نص سعر التذكرة</span></div><div>{{i:tv}}<span>موبايل، تلفزيون، كمبيوتر</span></div><div>{{i:download}}<span>نزّله وشاهده بدون نت</span></div></div>
+  <div class="p16 cap" style="margin:12px 0 0;line-height:1.7">الأفلام بتنزل على برايم بالبيت بعد انتهاء عرضها بالصالات، حسب اتفاقيات التوزيع.</div>
 </div></section>
 
 <!-- ================= TICKETS ================= -->
@@ -795,7 +879,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
   <div class="hscroll">
     <div class="offerc"><div class="im" style="background-image:url({{floor2}})"></div><div class="tx"><b>ثلاثاء الأصحاب</b><span>تذكرتين بسعر وحدة كل ثلاثاء</span></div></div>
     <div class="offerc"><div class="im" style="background-image:url({{diamond}})"></div><div class="tx"><b>ترقية لدايموند</b><span>بنص الفرق للأعضاء الذهبيين</span></div></div>
-    <div class="offerc"><div class="im" style="background-image:url({{lobby}})"></div><div class="tx"><b>بوشار مجاني</b><span>مع كل كومبو كبير بـ 500 نقطة</span></div></div>
+    <div class="offerc"><div class="im" style="background-image:url({{snackimg}})"></div><div class="tx"><b>بوشار مجاني</b><span>مع كل كومبو كبير بـ 500 نقطة</span></div></div>
   </div>
   <div class="sec"><h3>المحفظة والدفع</h3></div>
   <div class="grp">

@@ -1,4 +1,4 @@
-import { resetSeats, setPrice, relayout } from '../app/seat.js';
+import { resetSeats, setPrice, relayout, bestSeat } from '../app/seat.js';
 const IMG = window.IMG;
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -6,21 +6,29 @@ const fmt = (n) => n.toFixed(2);
 
 /* ---------------- data ---------------- */
 const MOVIES = [
-  { id: 'sand', t: 'Sand Kingdom', ar: 'مملكة الرمال', g: 'مغامرة', d: 148, age: 'PG-13', r: 8.6, img: IMG.art_desert, pos: '62% 50%',
+  { id: 'sand', now: 1, t: 'Sand Kingdom', ar: 'مملكة الرمال', g: 'مغامرة', d: 148, age: 'PG-13', r: 8.6, img: 'g/m_sand.jpg', pos: '50% 40%',
     syn: 'وريث مملكة صحراوية منسية بيلاقي خريطة قديمة بتقوده لمدينة مدفونة تحت الرمال، وبيبلّش سباق ضد الوقت والعواصف قبل ما توصلها عصابة بتلاحقه.',
     cast: [['Adam Rayes', 'كريم'], ['Lina Haddad', 'ليلى'], ['Omar Nasser', 'الزعيم'], ['Dana Saleh', 'سلمى']], dir: 'Yusuf Khalil', lang: 'إنجليزي · مترجم عربي', home: 3.25, homeAvail: false },
-  { id: 'orbit', t: 'Red Orbit', ar: 'المدار الأحمر', g: 'خيال علمي', d: 132, age: 'PG-13', r: 8.1, img: IMG.art_planet, pos: '50% 40%',
-    syn: 'طاقم محطة فضائية بيستقبل إشارة من كوكب أحمر ما حدا وصله. القرار: يرجعوا عالأرض، ولا يغامروا ويكتشفوا مين بعتها.',
+  { id: 'orbit', now: 1, t: 'Red Orbit', ar: 'المدار الأحمر', g: 'خيال علمي', d: 132, age: 'PG-13', r: 8.1, img: 'g/m_orbit.jpg', pos: '30% 50%',
+    syn: 'رائدة فضاء بتنزل لحالها على كوكب أحمر ما حدا وصله، بعد ما وصلت منه إشارة. القرار: ترجع، ولا تكمّل وتكتشف مين بعتها.',
     cast: [['Maya Frost', 'القائدة'], ['Sam Okafor', 'المهندس'], ['Ivan Petrov', 'الطيار']], dir: 'Clara Weiss', lang: 'إنجليزي · مترجم عربي', home: 3.0, homeAvail: true },
-  { id: 'neon', t: 'Neon Tide', ar: 'موج النيون', g: 'أكشن', d: 118, age: '15+', r: 7.9, img: IMG.art_city, pos: '50% 50%',
-    syn: 'سائق توصيل بالليل بيلاقي حاله بنص مطاردة بشوارع مدينة ما بتنام، ومعه طرد ما لازم يوصل لإيد حدا.',
+  { id: 'neon', now: 1, t: 'Night Run', ar: 'ركض الليل', g: 'أكشن', d: 118, age: '15+', r: 7.9, img: 'g/m_run.jpg', pos: '55% 60%',
+    syn: 'محقق بيلاقي حاله ملاحَق فوق أسطح مدينة ما بتنام، ومعه دليل لازم يوصل قبل الفجر.',
     cast: [['Jay Moreno', 'رافي'], ['Nour Aziz', 'ميرا'], ['Ken Ito', 'الوسيط']], dir: 'Marco Bell', lang: 'إنجليزي · مترجم عربي', home: 2.75, homeAvail: true },
+  { id: 'fox', now: 1, t: 'Ember', ar: 'جمرة', g: 'عائلي', d: 96, age: 'G', r: 8.4, img: 'g/m_fox.jpg', pos: '40% 60%',
+    syn: 'ثعلب صغير بفانوس بيضيع بغابة الخريف، وبيبلّش رحلة ليلية ليرجع لعيلته قبل ما ينطفي الضو.',
+    cast: [['Leo Hart', 'جمرة'], ['Rana Kassab', 'الأم'], ['Tom Reid', 'البومة']], dir: 'Hana Mori', lang: 'مدبلج عربي', home: 2.5, homeAvail: false },
+  { id: 'wave', now: 0, t: 'The Wave', ar: 'الموجة', g: 'دراما', d: 124, age: 'PG-13', r: 8.0, img: 'g/m_wave.jpg', pos: '50% 50%',
+    syn: 'بحّار عجوز بيطلع بقاربه الصغير بليلة عاصفة ليرجع ابنه، وقدامه أعلى موجة شافها بحياته.',
+    cast: [['Elias Moor', 'البحّار'], ['Sara Lind', 'الزوجة']], dir: 'Pia Nord', lang: 'إنجليزي · مترجم عربي', home: 2.5, homeAvail: true },
+  { id: 'house', now: 0, t: 'The Hollow House', ar: 'البيت الفاضي', g: 'رعب', d: 104, age: '18+', r: 7.6, img: 'g/m_house.jpg', pos: '50% 50%',
+    syn: 'عيلة بتسكن ببيت قديم على تلة، وكل ليلة بيضوي شباك بغرفة مقفولة من سنين.',
+    cast: [['Noah Vance', 'الأب'], ['Ella Price', 'الأم']], dir: 'Ian Cole', lang: 'إنجليزي · مترجم عربي', home: 2.5, homeAvail: true },
 ];
+const NOW = MOVIES.filter(m => m.now);
 const SOON = [
-  { t: 'The Last Signal', m: 'شهر 1', img: IMG.art_planet, f: 'hue-rotate(190deg) saturate(1.1)' },
-  { t: 'Iron Horizon', m: 'شهر 2', img: IMG.art_desert, f: 'grayscale(.7) contrast(1.15) brightness(.8)' },
-  { t: 'Midnight Run', m: 'شهر 3', img: IMG.art_city, f: 'hue-rotate(300deg)' },
-  { t: 'Golden Dunes', m: 'شهر 3', img: IMG.art_desert, f: 'hue-rotate(-18deg) saturate(1.4)' },
+  { t: 'The Hollow House', ar: 'البيت الفاضي', m: 'شهر 1', img: 'g/m_house.jpg' },
+  { t: 'The Wave', ar: 'الموجة', m: 'شهر 2', img: 'g/m_wave.jpg' },
 ];
 const FMTS = [
   { k: 'STANDARD', a: 'ستاندرد', p: 6.5, t: [['4:30', 'مساءً', 0], ['7:15', 'مساءً', 0], ['10:00', 'مساءً', 1]] },
@@ -36,16 +44,14 @@ const SNACKS = [
   { id: 'drink', c: 3, n: 'مشروب غازي كبير', d: 'بيبسي، سفن أب، أو ميرندا', p: 2.25, img: IMG.drink },
 ];
 const VISIT = [
-  { img: IMG.lobby, t: 'اللوبي', s: 'الطابق الأرضي · الكاونتر والسناكس' },
-  { img: IMG.floor2, t: 'الطابق الثاني', s: 'صالة الانتظار قبل القاعات' },
-  { img: IMG.corridor, t: 'ممر القاعات', s: 'القاعات 4، 5 و 6' },
-  { img: IMG.hall, t: 'القاعة', s: 'كراسي مخمل وشاشة ليزر' },
-  { img: IMG.diamond, t: 'دايموند', s: 'كراسي جلد بتتمدد بالكامل' },
+  { img: 'g/hall.jpg', t: 'القاعة', s: 'كراسي مخمل، ليزر RGB و Dolby Atmos' },
+  { img: 'g/corridor.jpg', t: 'ممر القاعات', s: 'الطابق الثاني · القاعات 1 لـ 9' },
+  { img: 'g/snacks.jpg', t: 'السناكس', s: 'اطلب من التطبيق واستلم بدون دور' },
 ];
 const DAYS = ['اليوم', 'بكرا', 'الخميس', 'الجمعة', 'السبت', 'الأحد', 'الإثنين'];
 const S = { branch: 'العبدلي مول', movie: MOVIES[0], day: 0, f: 0, ti: 1, seats: [], snacks: {}, mode: 'pick', pay: 'apple', bal: 24.5, pts: 2450, usePts: false, ticket: null, lib: [], cat: 0 };
 const mins = (m) => `${Math.floor(m / 60)}س ${m % 60}د`;
-const poster = (m, cls = '', extra = '') => `<div class="poster ${cls}" style="background-image:url(${m.img});background-position:${m.pos || 'center'};${extra}"><div class="pl">PRIME PICTURES PRESENTS</div><div class="pt">${m.t.replace(' ', '<br>')}</div><div class="pc">A ${(m.dir || 'Prime').toUpperCase()} FILM · ${m.cast ? m.cast.map(c => c[0]).slice(0, 3).join(' · ').toUpperCase() : 'COMING SOON'}</div></div>`;
+const poster = (m, cls = '', extra = '') => `<div class="poster ${cls}" style="background-image:url(${m.img});background-position:${m.pos || 'center'};${extra}"><div class="pt">${m.t}</div></div>`;
 
 /* ---------------- navigation ---------------- */
 const ROOTS = ['home', 'search', 'athome', 'tickets', 'profile'];
@@ -72,15 +78,15 @@ function sheet(id, on = true) { $('#sbg').classList.toggle('on', on); $$('.sheet
 $('#sbg').onclick = () => sheet(null, false);
 
 /* ---------------- home ---------------- */
-$('#heroes').innerHTML = MOVIES.map((m, i) => `<div class="hero" data-m="${i}" style="flex:none;width:calc(100% - 22px);margin:0;background-image:url(${m.img});background-position:${m.pos}">
+$('#heroes').innerHTML = NOW.map((m, i) => `<div class="hero" data-m="${i}" style="flex:none;width:calc(100% - 22px);margin:0;background-image:url(${m.img});background-position:${m.pos}">
   <div class="in"><div class="k">${i === 0 ? 'الأكثر حجزاً هالأسبوع' : 'يُعرض الآن'}</div><h2>${m.t}</h2><div class="m"><span class="age">${m.age}</span><span>${m.g}</span><span>·</span><span>${mins(m.d)}</span><span>·</span><span class="en">★ ${m.r}</span></div>
   <div class="bt"><button class="btn pri sm" data-open="${i}">احجز</button><button class="btn sm" style="background:rgba(255,255,255,.18)" data-trailer="${i}">الإعلان</button></div></div></div>`).join('');
-$('#heroDots').innerHTML = MOVIES.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+$('#heroDots').innerHTML = NOW.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
 $('#heroes').addEventListener('scroll', () => { const el = $('#heroes'); const i = Math.round(Math.abs(el.scrollLeft) / (el.clientWidth - 22)); $$('#heroDots i').forEach((d, k) => d.classList.toggle('on', k === i)); });
-const card = (m, i) => `<div class="mcard" data-m="${i}">${poster(m)}<b>${m.t}</b><span>${m.g} · ${mins(m.d)}</span></div>`;
-$('#nowRow').innerHTML = MOVIES.map(card).join('');
-$('#gridAll').innerHTML = MOVIES.map(card).join('') + SOON.map(s => `<div class="mcard" style="opacity:.6">${poster({ t: s.t, img: s.img }, '', `filter:${s.f}`)}<b>${s.t}</b><span>${s.m}</span></div>`).join('');
-$('#soonRow').innerHTML = SOON.map(s => `<div class="mcard">${poster({ t: s.t, img: s.img }, '', `filter:${s.f}`)}<b>${s.t}</b><span>بالسينما ${s.m}</span></div>`).join('');
+const card = (m) => `<div class="mcard" data-m="${MOVIES.indexOf(m)}">${poster(m)}<b>${m.t}</b><span>${m.g} · ${mins(m.d)}</span></div>`;
+$('#nowRow').innerHTML = NOW.map(card).join('');
+$('#gridAll').innerHTML = NOW.map(card).join('') + SOON.map(s => `<div class="mcard">${poster({ t: s.t, img: s.img })}<b>${s.t}</b><span>بالسينما ${s.m}</span></div>`).join('');
+$('#soonRow').innerHTML = SOON.map(s => `<div class="mcard soon" data-soon="${s.t}">${poster({ t: s.t, img: s.img })}<b>${s.ar}</b><span>بالسينما ${s.m}</span><i class="wl">{{i:bell}} ذكّرني</i></div>`).join('');
 $('#visitRow').innerHTML = VISIT.map((v, i) => `<div class="ph" data-v="${i}" style="flex:none;width:200px;height:240px;background-image:url(${v.img})"><div class="lb">${v.t}<span>${v.s}</span></div></div>`).join('');
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) { e.stopPropagation(); openMovie(MOVIES[+o.dataset.open]); return; }
@@ -237,17 +243,22 @@ $$('#tkSeg div').forEach((d, i) => d.onclick = () => { $$('#tkSeg div').forEach(
 const HOMES = MOVIES.filter(m => m.homeAvail);
 function renderHome() {
   const h = HOMES[0];
-  $('#ahHero').style.backgroundImage = `url(${h.img})`; $('#ahTitle').textContent = h.t;
-  $('#ahMeta').innerHTML = `${h.g} · ${mins(h.d)} · <span class="en">★ ${h.r}</span> · بنص سعر التذكرة`;
+  $('#ahHero').style.backgroundImage = `url(${h.img})`; $('#ahHero').style.backgroundPosition = h.pos;
+  $('#ahTitle').textContent = h.ar; $('#ahEn').textContent = h.t;
+  $('#ahMeta').innerHTML = `${h.g} · ${mins(h.d)} · <bdi>★ ${h.r}</bdi> · 48 ساعة`;
   const owned = S.lib.find(l => l.m === h);
-  $('#ahRent').innerHTML = owned ? `{{i:play}} كمّل المشاهدة` : `استأجر بـ <span class="en">${fmt(h.home)}</span> د.أ`;
+  $('#ahRent').innerHTML = owned ? `{{i:play}} كمّل المشاهدة` : `استأجر · <bdi>${fmt(h.home)}</bdi> د.أ`;
   $('#ahRent').onclick = () => owned ? play(h) : openRent(h);
   $('#ahTrailer').onclick = () => play(h, true);
-  $('#lib').innerHTML = S.lib.length ? S.lib.map((l, i) => `<div class="rentrow" data-l="${i}"><div style="width:58px;flex:none">${poster(l.m)}</div><div class="tx"><b>${l.m.t}</b><span>باقي ${l.left} ساعة · ${l.dev}</span><div class="bar"><i style="width:${l.prog}%"></i></div></div>{{i:playc}}</div>`).join('')
-    : `<div class="cell" style="cursor:default"><div class="tx"><span>لما تستأجر فيلم بيظهر هون، وبتقدر تكمّله من أي جهاز.</span></div></div>`;
-  $$('#lib [data-l]').forEach(r => r.onclick = () => play(S.lib[+r.dataset.l].m));
-  $('#rentList').innerHTML = MOVIES.map(m => `<div class="rentrow" data-r="${m.id}"><div style="width:58px;flex:none">${poster(m)}</div><div class="tx"><b>${m.t}</b><span>${m.g} · ${mins(m.d)}</span><span>${m.homeAvail ? `<span class="en" style="color:var(--t1)">${fmt(m.home)}</span> د.أ · 48 ساعة` : 'قريباً · بعد عرضه بالصالات'}</span></div>${m.homeAvail ? '<span class="pill r">استأجر</span>' : '<span class="pill">قريباً</span>'}</div>`).join('');
-  $$('#rentList [data-r]').forEach(r => r.onclick = () => { const m = MOVIES.find(x => x.id === r.dataset.r); m.homeAvail ? openRent(m) : openMovie(m); });
+  const it = (m, extra = '') => `<div class="it" data-hm="${m.id}">${poster(m)}<b>${m.ar}</b>${extra}</div>`;
+  const top = [...HOMES].sort((a, b) => b.r - a.r);
+  const rows = [];
+  if (S.lib.length) rows.push(`<div class="ahrow"><h3>كمّل المشاهدة</h3><div class="hs">${S.lib.map(l => it(l.m, `<span>باقي ${l.left} ساعة</span><div class="pr"><i style="width:${l.prog}%"></i></div>`)).join('')}</div></div>`);
+  rows.push(`<div class="ahrow ahtop"><h3>الأكثر مشاهدة بالأردن هالأسبوع</h3><div class="hs">${top.map((m, i) => `<div class="it" data-hm="${m.id}"><span class="n">${i + 1}</span>${poster(m)}</div>`).join('')}</div></div>`);
+  rows.push(`<div class="ahrow"><h3>جديد على برايم بالبيت</h3><div class="hs">${HOMES.map(m => it(m, `<span><bdi>${fmt(m.home)}</bdi> د.أ · 48 ساعة</span>`)).join('')}</div></div>`);
+  rows.push(`<div class="ahrow"><h3>قريباً على برايم بالبيت</h3><div class="hs">${MOVIES.filter(m => !m.homeAvail).map(m => it(m, `<span class="soonp">بعد ما ينزل من الصالات</span>`)).join('')}</div></div>`);
+  $('#ahRows').innerHTML = rows.join('');
+  $$('#ahRows [data-hm]').forEach(r => r.onclick = () => { const m = MOVIES.find(x => x.id === r.dataset.hm); const o = S.lib.find(l => l.m === m); o ? play(m) : m.homeAvail ? openRent(m) : openMovie(m); });
 }
 let rentMovie = null, dev = 'phone';
 function openRent(m) {
@@ -495,42 +506,13 @@ const JR = [
   { img: '07', k: 'YOUR SEAT', h: 'شوف الشاشة<br>من كرسيك', p: 'قبل ما تحجز، اقعد وشوف المنظر من مكانك بالضبط.', cta: ['احجز الآن', 'book', 1] },
 ];
 function buildJourney() {
-  const j = $('#jour'), n = JR.length;
-  j.innerHTML = `<div class="jst">${JR.map((c, i) => `<div class="jl" style="background-image:url(j/${c.img}.jpg)"></div>`).join('')}<div class="jfade"></div>
-    <div class="jtop"><span class="brand">PRIME</span><button class="skipj" id="skipJ">تخطّى للأفلام</button></div>
-    <div class="jprog">${JR.map(() => '<i></i>').join('')}</div>
-    ${JR.map((c, i) => `<div class="jc">${c.k ? `<div class="k">${c.k}</div>` : ''}<h2>${c.h}</h2><p>${c.p}</p>
-      ${c.posters ? `<div class="mini">${MOVIES.map((m, k) => `<div data-jm="${k}">${poster(m)}</div>`).join('')}</div>` : ''}
-      ${c.cta ? `<button class="cta ${c.cta[2] ? 'red' : ''}" data-ja="${c.cta[1]}">${c.cta[0]}</button>` : ''}</div>`).join('')}
-    <div class="scrollhint" id="jHint">اسحب لتدخل السينما</div>
-    <button class="jgang" id="jGang">{{i:users}} جيب الشلة</button><button class="jbook" id="jBook"><div class="ph" style="background-image:url(${MOVIES[0].img});background-position:${MOVIES[0].pos}"></div><div class="tx"><span>الليلة بالعبدلي</span><b>${MOVIES[0].t} · 7:15 · قاعة 4</b></div><i>احجز</i></button></div>`;
-  const sc = $('#homeScroll'), L = $$('#jour .jl'), C = $$('#jour .jc'), P = $$('#jour .jprog i');
-  const size = () => { const vh = sc.clientHeight; j.style.setProperty('--vh', vh + 'px'); j.style.height = (n * vh * .9 + vh) + 'px'; return vh; };
-  let vh = size(); addEventListener('resize', () => { vh = size(); upd(); });
-  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  function upd() {
-    const p = Math.max(0, Math.min(n - 1, sc.scrollTop / (vh * .9)));
-    L.forEach((l, i) => { const t = p - i; let o = 0, s = 1;
-      if (t >= -1 && t <= 1) {
-        if (t <= 0) { o = t < -.5 ? 0 : ease((t + .5) / .5); s = 1.18 + t * .18 * -1 * -1; s = 1 + (-t) * .18; }
-        else { o = t < .5 ? 1 : 1 - ease((t - .5) / .5); s = 1 + t * .55; }
-      }
-      if (i === 0 && t <= 0) o = 1;
-      l.style.opacity = o; l.style.transform = `scale(${s.toFixed(4)})`; });
-    C.forEach((c, i) => { const d = Math.abs(p - i), o = Math.max(0, 1 - d * 2.6); c.style.opacity = o; c.style.transform = `translateY(${(p - i) * -40}px)`; c.style.pointerEvents = o > .6 ? 'auto' : 'none'; });
-    const r = Math.round(p); P.forEach((x, i) => x.classList.toggle('on', i === r));
-    $('#jHint').style.opacity = Math.max(0, 1 - p * 3);
-  }
-  sc.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); upd();
-  JR.forEach(c => { const i = new Image(); i.src = `j/${c.img}.jpg`; });
-  $('#jBook').onclick = quickBook; $('#jGang').onclick = () => openGang();
-  $('#skipJ').onclick = () => sc.scrollTo({ top: j.offsetHeight - 10, behavior: 'smooth' });
-  j.addEventListener('click', e => {
-    const pm = e.target.closest('[data-jm]'); if (pm) { openMovie(MOVIES[+pm.dataset.jm]); return; }
-    const a = e.target.closest('[data-ja]')?.dataset.ja;
-    if (a === 'snacks') openSnacks(true);
-    if (a === 'book') { sc.scrollTo({ top: j.offsetHeight - 10, behavior: 'smooth' }); toast('اختار فيلمك'); }
-  });
+  const j = $('#jour'), m = NOW[0];
+  j.innerHTML = `<div class="hh" style="background-image:url(${m.img});background-position:${m.pos}"></div><div class="hhf"></div>
+    <div class="hhc"><div class="hk">الليلة بالعبدلي · قاعة 4</div><h1>${m.ar}</h1><div class="hen">${m.t}</div>
+      <div class="hm"><span class="age">${m.age}</span><span>${m.g}</span><span>${mins(m.d)}</span><bdi>★ ${m.r}</bdi></div>
+      <div class="hb"><button class="btn pri" id="jBook">احجز · <bdi>7:15</bdi></button><button class="btn ghost" id="jTrailer">{{i:play}} الإعلان</button></div>
+      <button class="hgang" id="jGang">{{i:users}} احجز مع الشلة، وكل واحد بيدفع حصته</button></div>`;
+  $('#jBook').onclick = quickBook; $('#jGang').onclick = () => openGang(); $('#jTrailer').onclick = () => play(m, true);
 }
 buildJourney();
 /* ===== quick book: tonight's best show, one tap ===== */
@@ -582,3 +564,100 @@ $('#walletBtn').onclick = () => {
   $('#walletOv').classList.add('on'); navigator.vibrate && navigator.vibrate(10);
 };
 $('#wOk').onclick = () => { $('#walletOv').classList.remove('on'); toast('التذكرة صارت بالمحفظة'); };
+
+/* =================== feature pack =================== */
+const ov = (id, html) => { let o = $('#' + id); if (!o) { o = document.createElement('div'); o.id = id; o.className = 'fov'; $('#app').appendChild(o); } o.innerHTML = html; requestAnimationFrame(() => o.classList.add('on')); o.onclick = e => { if (e.target === o || e.target.closest('[data-x]')) o.classList.remove('on'); }; return o; };
+const ICO = { x: '{{i:close}}' };
+
+/* 4 — best seat */
+(() => { const b = document.createElement('button'); b.className = 'bestseat'; b.id = 'bestSeat'; b.innerHTML = '{{i:star}} اختارلي أحسن مقعد';
+  $('#scr-seats').appendChild(b); b.onclick = () => { const s = bestSeat(); if (s) toast('اخترنالك أحسن مقعد بنص القاعة'); }; })();
+
+/* 5 — watchlist (remind me) */
+const WL = new Set();
+document.addEventListener('click', e => { const c = e.target.closest('.mcard.soon'); if (!c) return; const t = c.dataset.soon;
+  WL.has(t) ? WL.delete(t) : WL.add(t); c.classList.toggle('on', WL.has(t)); c.querySelector('.wl').lastChild.textContent = WL.has(t) ? ' رح نذكّرك' : ' ذكّرني';
+  toast(WL.has(t) ? 'أول ما يفتح الحجز بيوصلك إشعار' : 'لغينا التذكير'); });
+
+/* 1 + 2 — lock screen live countdown + Apple Watch */
+function liveDemo() { const t = S.ticket || { m: MOVIES[0], seats: ['H10'], time: '7:15' }; const hall = S.ticket ? 4 + FMTS.indexOf(S.ticket.f) : 4;
+  ov('liveOv', `<div class="lock"><div class="lt1">الثلاثاء 15</div><div class="lt2"><bdi>6:42</bdi></div>
+    <div class="la"><div class="lah"><b>PRIME</b><span>الفيلم بعد <bdi>33</bdi> دقيقة</span></div><div class="lab"><div><small>الفيلم</small><b><bdi>${t.m.t}</bdi></b></div><div><small>القاعة</small><b><bdi>${hall}</bdi></b></div><div><small>المقعد</small><b><bdi>${t.seats[0]}</bdi></b></div></div>
+    <div class="lap"><i style="width:62%"></i></div><div class="lan">اطلع هلأ · الطريق 18 دقيقة بالسيارة</div></div>
+    <div class="island"><span class="dot"></span><bdi>33:00</bdi></div></div>
+    <div class="watch"><div class="wf"><b>PRIME</b><div class="wq"></div><span><bdi>${t.m.t}</bdi> · <bdi>${t.seats[0]}</bdi></span></div></div>
+    <p class="fcap">قبل الفيلم بساعة بيظهر عدّاد على شاشة القفل وبالجزيرة فوق، والتذكرة بتوصل على ساعتك</p><button class="btn pri" data-x>تم</button>`); }
+
+/* 8 — scan a poster with the camera */
+function scanDemo() { const m = MOVIES[1];
+  const o = ov('scanOv', `<div class="cam"><div class="camimg" style="background-image:url(${m.img})"></div><div class="frame"><i></i><i></i><i></i><i></i></div><div class="scanl"></div>
+    <div class="scanres"><b>${m.ar}</b><span>الليلة: <bdi>5:00</bdi> · <bdi>8:30</bdi> · <bdi>11:15</bdi></span><div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri sm" id="scBook">احجز</button><button class="btn sm ghost" id="scTr">الإعلان</button></div></div></div>
+    <p class="fcap">وجّه الكاميرا على أي بوستر بالسينما أو بالشارع</p><button class="btn" data-x style="background:rgba(255,255,255,.1)">سكّر</button>`);
+  setTimeout(() => o.classList.add('found'), 1600);
+  $('#scBook').onclick = () => { o.classList.remove('on'); openMovie(m); }; $('#scTr').onclick = () => { o.classList.remove('on'); play(m, true); }; }
+
+/* 9 — gift a movie night */
+function giftDemo() { let v = 15;
+  const o = ov('giftOv', `<div class="giftc"><div class="gcard"><b>PRIME</b><span>ليلة سينما</span><div class="gv"><bdi id="gV">15</bdi> د.أ</div><small>تذكرتين وبوشار كبير</small></div>
+    <div class="gopts">${[10, 15, 25, 40].map(x => `<div data-v="${x}" class="${x === 15 ? 'on' : ''}"><bdi>${x}</bdi> د.أ</div>`).join('')}</div>
+    <input id="gMsg" placeholder="اكتب رسالة قصيرة" value="كل عام وانت بخير، السهرة عليّ"></div>
+    <button class="btn pri" id="gGo">{{i:share}} ابعتها على واتساب</button><button class="btn" data-x style="background:none;color:var(--t2)">إلغاء</button>`);
+  $$('#giftOv .gopts div').forEach(d => d.onclick = () => { $$('#giftOv .gopts div').forEach(x => x.classList.toggle('on', x === d)); v = +d.dataset.v; $('#gV').textContent = v; });
+  $('#gGo').onclick = () => { const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(`${$('#gMsg').value}\nهدية: ليلة سينما ببرايم بقيمة ${v} د.أ\nhttps://mohammadshaneek99-max.github.io/prime-app/`); a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove(); o.classList.remove('on'); toast('انبعتت الهدية'); }; }
+
+/* 10 — your year at the cinema */
+function wrapDemo() { const sl = [
+    ['سنتك ببرايم', '<bdi>2026</bdi>', 'شو صار معك هالسنة بالسينما'],
+    ['حضرت', '<bdi>23</bdi> فيلم', 'يعني تقريباً <bdi>52</bdi> ساعة قدام الشاشة'],
+    ['نوعك المفضل', 'خيال علمي', 'وأكثر فيلم حضرته مرتين: المدار الأحمر'],
+    ['أكلت', '<bdi>31</bdi> بوشار', 'وأكثر قاعة قعدت فيها: قاعة 4، المقعد H10'],
+    ['انت من أول', '<bdi>5%</bdi>', 'من جمهور برايم بالأردن'] ];
+  let i = 0; const o = ov('wrapOv', `<div class="wrap"><div class="wbar">${sl.map(() => '<i></i>').join('')}</div><div class="wsl" id="wSl"></div><div class="wbt"><button class="btn pri" id="wShare">{{i:share}} شارك على الستوري</button><button class="btn" data-x style="background:rgba(255,255,255,.12)">سكّر</button></div></div>`);
+  const draw = () => { const [a, b, c] = sl[i]; $('#wSl').innerHTML = `<small>${a}</small><b>${b}</b><span>${c}</span>`; $$('#wrapOv .wbar i').forEach((x, k) => x.classList.toggle('on', k <= i)); $('#wSl').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); };
+  draw(); $('#wSl').onclick = () => { i = (i + 1) % sl.length; draw(); };
+  $('#wShare').onclick = () => toast('جاهزة للمشاركة على إنستغرام'); }
+
+/* 7 — Siri */
+function siriDemo() { ov('siriOv', `<div class="siri"><div class="orb"></div><p>«يا سيري، احجزلي على برايم الليلة»</p><div class="sres"><b>${MOVIES[0].ar}</b><span>العبدلي · <bdi>7:15</bdi> · مقعد <bdi>H10</bdi> · <bdi>6.50</bdi> د.أ</span><button class="btn pri sm" id="siriOk">أكّد بـ Face ID</button></div></div>
+  <p class="fcap">اختصار سيري بيحجز آخر قاعة ومقعد بتحبهم، بجملة وحدة</p><button class="btn" data-x style="background:rgba(255,255,255,.1)">سكّر</button>`);
+  $('#siriOk').onclick = () => { $('#siriOv').classList.remove('on'); quickBook(); }; }
+
+/* 12 — one app, three countries */
+const COUNTRIES = { jo: { n: 'الأردن', brand: 'Prime Cinemas', cur: 'د.أ', br: ['العبدلي مول', 'البركة مول', 'إربد سيتي سنتر'] }, ae: { n: 'الإمارات', brand: 'Cinemacity', cur: 'د.إ', br: ['سيتي سنتر الزاهية', 'بي سكوير دبي', 'مركز المدينة'] }, lb: { n: 'لبنان', brand: 'Cinemacity', cur: '$', br: ['أسواق بيروت', 'سيتي مول الدورة'] } };
+let CC = 'jo';
+function countryDemo() { ov('ctyOv', `<div class="cty"><h4>وين انت؟</h4>${Object.entries(COUNTRIES).map(([k, c]) => `<div class="cel ${k === CC ? 'on' : ''}" data-c="${k}"><div><b>${c.n}</b><span><bdi>${c.brand}</bdi> · ${c.br.length} فروع</span></div><i></i></div>`).join('')}<p class="fcap" style="margin-top:12px">تطبيق واحد للمجموعة كلها: الفروع والعملة والأفلام بتتغير حسب البلد</p></div>`);
+  $$('#ctyOv [data-c]').forEach(d => d.onclick = () => { setCountry(d.dataset.c); $('#ctyOv').classList.remove('on'); }); }
+function setCountry(k) { const old = COUNTRIES[CC].cur, c = COUNTRIES[k]; CC = k; S.branch = c.br[0];
+  const w = document.createTreeWalker($('#app'), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (n.nodeValue.includes(old)) n.nodeValue = n.nodeValue.split(old).join(c.cur); if (n.nodeValue.includes('العبدلي مول') && k !== 'jo') n.nodeValue = n.nodeValue.split('العبدلي مول').join(c.br[0]); }
+  const bn = $('#brName'); if (bn) bn.textContent = c.br[0]; toast(`صرت على ${c.brand} ${c.n}`); }
+
+/* 6 — membership tier & badges, entry list */
+(() => { const host = $('#scr-profile .scroll'); const sec = document.createElement('div'); sec.innerHTML = `
+  <div class="tier"><div class="trow"><div><small>عضويتك</small><b>ذهبي</b></div><div class="tnext"><bdi>4</bdi> أفلام وبتصير ألماسي</div></div><div class="tbar"><i style="width:72%"></i></div>
+    <div class="badges">${[['10 أفلام رعب', '{{i:film}}'], ['أول عرض', '{{i:star}}'], ['ليالي الشلة', '{{i:users}}'], ['مدمن بوشار', '{{i:bag}}']].map(([t, i]) => `<div><span>${i}</span><small>${t}</small></div>`).join('')}</div>
+    <div class="bday">{{i:gift}} هدية عيد ميلادك: بوشار وتذكرة مجانية بشهر 3</div></div>
+  <div class="sec"><h3>جرّب</h3></div>
+  <div class="grp">${[['wrap', 'سنتك ببرايم', 'ملخص سنتك بالسينما، جاهز للستوري', '{{i:star}}'], ['gift', 'اهدي ليلة سينما', 'بطاقة هدية بتنبعت على واتساب', '{{i:gift}}'], ['live', 'التذكرة على شاشة القفل والساعة', 'عدّاد قبل الفيلم، وتذكرة على Apple Watch', '{{i:bell}}'], ['scan', 'صوّر بوستر', 'وجّه الكاميرا على البوستر وبيطلعلك الإعلان والأوقات', '{{i:film}}'], ['siri', 'احجز بصوتك', 'اختصار سيري للحجز بجملة وحدة', '{{i:speaker}}'], ['cty', 'البلد', 'الأردن · الإمارات · لبنان', '{{i:globe}}'], ['tour', 'جولة العرض', 'جولة سريعة على أقوى الميزات', '{{i:playc}}']].map(([k, t, d, ic]) => `<div class="cell" data-f="${k}"><div class="ic">${ic}</div><div class="tx"><b>${t}</b><span>${d}</span></div>{{i:chev}}</div>`).join('')}</div>`;
+  host.insertBefore(sec, host.children[2] || null);
+  sec.addEventListener('click', e => { const f = e.target.closest('[data-f]')?.dataset.f; ({ wrap: wrapDemo, gift: giftDemo, live: liveDemo, scan: scanDemo, siri: siriDemo, cty: countryDemo, tour: startTour })[f]?.(); }); })();
+
+/* demo tour for management */
+const TOUR = [
+  ['أول ما يفتح التطبيق: فيلم الليلة، وزر حجز واحد', () => { $('#tour') && 0; tab('home'); $('#homeScroll').scrollTo({ top: 0, behavior: 'smooth' }); }],
+  ['الحجز بكبسة: بيفتح الفيلم وبيوصلك على الكراسي', () => quickBook()],
+  ['ما بدك تختار؟ التطبيق بيختارلك أحسن مقعد', () => setTimeout(() => $('#bestSeat')?.click(), 300)],
+  ['السناكس مع الحجز: استلام بدون دور، أو توصيل للمقعد', () => { $('#book')?.click(); }],
+  ['الدفع بآبل باي أو محفظة برايم أو CliQ', () => { $('#toPay')?.click(); }],
+  ['جيب الشلة: مقاعد جنب بعض، وكل واحد بيدفع حصته من واتساب', () => { tab('home'); openGang(); }],
+  ['برايم بالبيت: استأجر الفيلم بعد الصالات، زي نتفليكس', () => { sheet(null, false); tab('athome'); }],
+  ['قبل الفيلم: عدّاد على شاشة القفل، والتذكرة على الساعة', () => liveDemo()],
+  ['آخر السنة: ملخص سنتك ببرايم، دعاية مجانية على السوشال', () => { $('#liveOv')?.classList.remove('on'); wrapDemo(); }],
+  ['تطبيق واحد للأردن والإمارات ولبنان', () => { $('#wrapOv')?.classList.remove('on'); countryDemo(); }],
+];
+function startTour() { let i = 0; let bar = $('#tourBar'); if (!bar) { bar = document.createElement('div'); bar.id = 'tourBar'; document.body.appendChild(bar); }
+  const go = () => { if (i >= TOUR.length) { bar.classList.remove('on'); $('#ctyOv')?.classList.remove('on'); tab('home'); toast('خلصت الجولة'); return; }
+    const [t, f] = TOUR[i]; bar.innerHTML = `<span><bdi>${i + 1}/${TOUR.length}</bdi></span><b>${t}</b><button id="tNext">${i === TOUR.length - 1 ? 'خلص' : 'التالي'}</button><button id="tEnd">{{i:close}}</button>`;
+    bar.classList.add('on'); f(); $('#tNext').onclick = () => { i++; go(); }; $('#tEnd').onclick = () => { i = TOUR.length; go(); }; };
+  $$('.fov').forEach(o => o.classList.remove('on')); go(); }
+Object.assign(window.__a, { liveDemo, scanDemo, giftDemo, wrapDemo, siriDemo, countryDemo, startTour, setCountry });
+if (new URLSearchParams(location.search).has('tour')) setTimeout(startTour, 9000);
