@@ -710,6 +710,40 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 #tourBar{position:fixed;z-index:200;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(14,14,16,.92);border:1px solid rgba(201,164,92,.4);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:translateY(-140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 #tourBar.on{transform:none}#tourBar span{font-family:Inter;font-size:11px;color:#C9A45C}#tourBar b{flex:1;font-size:13px;font-weight:500;line-height:1.5}
 #tourBar button{border:0;background:#D7262B;color:#fff;border-radius:10px;height:34px;padding:0 12px;font:600 13px inherit;font-family:inherit}#tourBar button#tEnd{background:rgba(255,255,255,.1);padding:0 8px}#tourBar .i{width:16px;height:16px}
+
+/* ===== redesign: movie detail ===== */
+#scr-movie .backdrop{height:68vh;max-height:600px;min-height:440px;background-size:cover;animation:hhin 1.2s cubic-bezier(.2,.7,.2,1) both}
+#scr-movie .backdrop::after{background:linear-gradient(180deg,rgba(10,10,11,.45) 0%,rgba(10,10,11,0) 20%,rgba(10,10,11,0) 45%,rgba(10,10,11,.85) 78%,#0A0A0B 100%)}
+#scr-movie .mhead{margin:-150px 20px 0}
+#scr-movie .mhead h1{direction:rtl;text-align:right;font-family:inherit;font-weight:700;font-size:38px;letter-spacing:0;text-transform:none;line-height:1.25;margin:0}
+#scr-movie .men{font-family:Inter;font-size:13px;color:rgba(255,255,255,.55);direction:ltr;text-align:right;margin-top:2px}
+#scr-movie .mhead .meta{margin-top:12px;gap:8px;color:rgba(255,255,255,.75)}
+#scr-movie .mhead .age{border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:0 6px;font-family:Inter;font-size:11px;background:none}
+#scr-movie .acts{display:flex;gap:10px;margin:18px 20px 0}#scr-movie .acts .btn{height:46px;flex:1}#scr-movie .acts .btn.ico{flex:0 0 46px;padding:0}
+#scr-movie .homeoffer{margin:14px 20px 0}
+#scr-movie .tabs2{margin:26px 20px 0;gap:26px}#scr-movie .tabs2 div.on::after{background:#C9A45C}
+#scr-movie .dates{padding:18px 20px 2px;gap:8px}
+#scr-movie .dates div{width:56px;height:64px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
+#scr-movie .dates div.on{background:#fff;color:#0A0A0B;border-color:#fff}
+#scr-movie .fmt{margin:12px 20px 0;padding:16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);transition:border-color .3s,background .3s}
+#scr-movie .fmt.cur{border-color:rgba(201,164,92,.35);background:rgba(201,164,92,.05)}
+#scr-movie .fmt .h{align-items:flex-start}
+#scr-movie .fmt .h b{font-family:inherit;letter-spacing:0;font-size:17px;font-weight:600;direction:rtl;display:block;color:#fff!important}
+#scr-movie .fmt .h span{display:block;font-size:12.5px;color:var(--t2);margin-top:2px}
+#scr-movie .fmt .h em{font-style:normal;font-size:13px;color:#E9D3A4;white-space:nowrap}
+#scr-movie .fmt .times{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#scr-movie .fmt .times div{min-width:84px;height:48px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,background .2s}
+#scr-movie .fmt .times div:active{transform:scale(.96)}
+#scr-movie .fmt .times div b{font-family:Inter;font-size:16px;font-weight:600}
+#scr-movie .fmt .times div small{font-size:10.5px;color:#E9D3A4;margin-top:1px}
+#scr-movie .fmt .times div.on{background:#D7262B;box-shadow:0 6px 18px rgba(215,38,43,.35)}#scr-movie .fmt .times div.on small{color:rgba(255,255,255,.85)}
+#scr-movie .dock{background:linear-gradient(180deg,rgba(10,10,11,0),#0A0A0B 30%)!important;border-top:0!important}
+
+.wrap-top{transition:background .3s}.wrap-top.solid{background:rgba(10,10,11,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:.5px solid rgba(255,255,255,.08)}
+
+.poster .pt{display:none}.mcard .poster .pt,.ahrow .poster .pt{display:block}
+#tkt h6{font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;font-size:24px!important;font-weight:700!important;direction:rtl;line-height:1.3}
+#tkt h6 small{display:block;font-family:Inter;font-size:12px;font-weight:400;color:rgba(0,0,0,.5);margin-top:2px;direction:ltr;text-align:right}
 </style></head><body>
 <div id="intro"><div class="ccam" id="iCam"><div class="cstage" id="iStage"><img class="base" src="{{lobby_off}}" alt=""><img class="onall" id="iOn" src="{{lobby_on}}" alt="">{{signs}}</div></div>
   <div class="vig"></div><div class="vig2"></div><div class="grain"></div><div class="streak" id="iStreak"></div><div class="fade" id="iFade"></div>
@@ -754,8 +788,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 <!-- ================= MOVIE ================= -->
 <section class="scr fwd" id="scr-movie"><div class="scroll" style="padding-bottom:130px">
   <div class="backdrop" id="mBack"></div>
-  <div class="mhead"><h1 id="mTitle"></h1><div class="meta" id="mMeta"></div></div>
-  <div class="acts"><button class="btn out" id="trailerBtn">{{i:play}} الإعلان</button><button class="btn out" id="watchBtn">{{i:plus}} قائمتي</button></div>
+  <div class="mhead"><h1 id="mTitle"></h1><div class="men" id="mEn"></div><div class="meta" id="mMeta"></div></div>
+  <div class="acts"><button class="btn ghost" id="trailerBtn">{{i:play}} شاهد الإعلان</button><button class="btn ghost ico" id="watchBtn" aria-label="أضف لقائمتي">{{i:plus}}</button></div>
   <div class="homeoffer" id="mHomeOffer" data-tab="athome"><div class="ic">{{i:tv}}</div><div style="flex:1"><b>متوفر قريباً ببرايم بالبيت</b><span>بلّغني لما ينزل للمشاهدة بالبيت</span></div><div class="tog" id="notifyTog"></div></div>
   <div class="tabs2" id="mTabs"><div class="on" data-p="times">الأوقات</div><div data-p="info">عن الفيلم</div><div data-p="rev">التقييمات</div></div>
   <div id="pTimes"><div class="dates" id="dates"></div><div id="fmts"></div></div>
@@ -795,7 +829,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 <section class="scr fwd place" id="scr-snacks"><div class="scroll" style="padding-bottom:150px">
   <div class="st-top"></div>
   <div class="nav"><div class="nb" data-back>{{i:back}}</div><div class="nt">السناكس</div><div class="nb" id="skipSn" style="font-size:15px;color:var(--t2)">تخطّى</div></div>
-  <div class="ph" style="height:150px;margin:8px 16px 0;background-image:url({{snackimg}});background-position:50% 45%"><div class="lb">اطلب هسا واستلم بدون دور<span>كاونتر POPCORN · الطابق الأرضي</span></div></div>
+  <div class="ph" style="height:190px;margin:8px 16px 0;background-image:url({{snackimg}});background-position:50% 22%"><div class="lb">اطلب هسا واستلم بدون دور<span>كاونتر POPCORN · الطابق الأرضي</span></div></div>
   <div class="sec" style="margin-top:20px"><h3>طريقة الاستلام</h3></div>
   <div class="grp" id="modeGrp">
     <div class="cell on" data-m="pick"><div class="radio"></div><div class="tx"><b>استلام من الكاونتر</b><span>جاهز باسمك قبل الفيلم بـ 15 دقيقة</span></div></div>

@@ -31,11 +31,11 @@ const SOON = [
   { t: 'The Wave', ar: 'الموجة', m: 'شهر 2', img: 'g/m_wave.jpg' },
 ];
 const FMTS = [
-  { k: 'STANDARD', a: 'ستاندرد', p: 6.5, t: [['4:30', 'مساءً', 0], ['7:15', 'مساءً', 0], ['10:00', 'مساءً', 1]] },
-  { k: 'PLUS', a: 'بلس · ليزر', p: 8.0, t: [['5:00', 'مساءً', 0], ['8:30', 'مساءً', 1], ['11:15', 'مساءً', 0]] },
-  { k: 'DIAMOND', a: 'دايموند', p: 15.0, t: [['6:45', 'مساءً', 1], ['9:30', 'مساءً', 0]] },
-  { k: 'STAR', a: 'ستار · خدمة كاملة على المقعد', p: 20.0, t: [['7:30', 'مساءً', 1], ['10:30', 'مساءً', 0]] },
-  { k: 'CINE BISTRO', a: 'سيني بيسترو · عشاء مع الفيلم', p: 12.0, t: [['8:00', 'مساءً', 0]] },
+  { k: 'STANDARD', a: 'ستاندرد', n: 'ستاندرد', s: 'شاشة كبيرة وصوت محيطي', p: 6.5, t: [['4:30', 'مساءً', 0], ['7:15', 'مساءً', 0], ['10:00', 'مساءً', 1]] },
+  { k: 'PLUS', a: 'بلس · ليزر', n: 'بلس', s: 'ليزر RGB و Dolby Atmos', p: 8.0, t: [['5:00', 'مساءً', 0], ['8:30', 'مساءً', 1], ['11:15', 'مساءً', 0]] },
+  { k: 'DIAMOND', a: 'دايموند', n: 'دايموند', s: 'كراسي جلد بتتمدد بالكامل', p: 15.0, t: [['6:45', 'مساءً', 1], ['9:30', 'مساءً', 0]] },
+  { k: 'STAR', a: 'ستار · خدمة كاملة على المقعد', n: 'ستار', s: 'خدمة كاملة على مقعدك', p: 20.0, t: [['7:30', 'مساءً', 1], ['10:30', 'مساءً', 0]] },
+  { k: 'CINE BISTRO', a: 'سيني بيسترو · عشاء مع الفيلم', n: 'سيني بيسترو', s: 'عشاء على الطاولة مع الفيلم', p: 12.0, t: [['8:00', 'مساءً', 0]] },
 ];
 const SNACKS = [
   { id: 'combo', c: 1, n: 'كومبو برايم', d: 'بوشار كبير ومشروبين', p: 8.9, img: IMG.combo },
@@ -105,15 +105,15 @@ $('#pv2X').onclick = () => $('#pv2').classList.remove('on');
 function openMovie(m) {
   S.movie = m; S.f = 0; S.ti = 1; S.day = 0;
   $('#mBack').style.backgroundImage = `url(${m.img})`; $('#mBack').style.backgroundPosition = m.pos;
-  $('#mTitle').textContent = m.t;
-  $('#mMeta').innerHTML = `<span class="age">${m.age}</span><span>${m.g}</span><i class="dot"></i><span>${mins(m.d)}</span><i class="dot"></i><span class="en" style="color:var(--t1)">★ ${m.r}</span><i class="dot"></i><span>${m.ar}</span>`;
+  $('#mTitle').textContent = m.ar; $('#mEn').textContent = m.t;
+  $('#mMeta').innerHTML = `<span class="age">${m.age}</span><span>${m.g}</span><i class="dot"></i><span>${mins(m.d)}</span><i class="dot"></i><bdi style="color:var(--t1)">★ ${m.r}</bdi>`;
   $('#mSyn').textContent = m.syn;
   $('#mKv').innerHTML = `<span>الإخراج</span><b class="en" style="font-weight:500">${m.dir}</b><span>اللغة</span><b style="font-weight:500">${m.lang}</b><span>المدة</span><b style="font-weight:500">${mins(m.d)}</b><span>التصنيف</span><b style="font-weight:500">${m.age}</b>`;
   $('#mCast').innerHTML = m.cast.map(c => `<div><i>${c[0].split(' ').map(w => w[0]).join('')}</i><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
   $('#mScore').textContent = m.r;
   $('#mHomeOffer').querySelector('b').textContent = m.homeAvail ? `متوفر كمان ببرايم بالبيت بـ ${fmt(m.home)} د.أ` : 'بلّغني لما ينزل على برايم بالبيت';
   $('#mHomeOffer').querySelector('span').textContent = m.homeAvail ? 'شاهده 48 ساعة على أي شاشة' : 'بنص سعر التذكرة، بعد العرض بالصالات';
-  $('#notifyTog').style.display = m.homeAvail ? 'none' : '';
+  $('#notifyTog').style.display = m.homeAvail ? 'none' : ''; $('#mHomeOffer').style.display = m.homeAvail ? '' : 'none';
   setPanel('times'); renderDates(); renderFmts(); push('movie');
 }
 $('#notifyTog').onclick = (e) => { e.stopPropagation(); e.target.classList.toggle('on'); if (e.target.classList.contains('on')) toast('رح نبلّغك أول ما ينزل'); };
@@ -125,16 +125,16 @@ function renderDates() {
   $$('#dates div').forEach(el => el.onclick = () => { S.day = +el.dataset.d; renderDates(); });
 }
 function renderFmts() {
-  $('#fmts').innerHTML = FMTS.map((f, i) => `<div class="fmt"><div class="h"><b style="${/DIAMOND|STAR/.test(f.k) ? 'color:var(--gold)' : ''}">${f.k}</b><span>${f.a} · <span class="en">${fmt(f.p)}</span> د.أ</span></div>
-    <div class="times">${f.t.map((t, j) => `<div class="${S.f === i && S.ti === j ? 'on' : ''} ${t[2] ? 'low' : ''}" data-f="${i}" data-t="${j}"><b>${t[0]}</b><small>${t[2] ? 'آخر المقاعد' : 'قاعة ' + (4 + i)}</small></div>`).join('')}</div></div>`).join('');
+  $('#fmts').innerHTML = FMTS.map((f, i) => `<div class="fmt ${S.f === i ? 'cur' : ''}"><div class="h"><div><b>${f.n}</b><span>${f.s}</span></div><em><bdi>${fmt(f.p)}</bdi> د.أ</em></div>
+    <div class="times">${f.t.map((t, j) => `<div class="${S.f === i && S.ti === j ? 'on' : ''} ${t[2] ? 'low' : ''}" data-f="${i}" data-t="${j}"><b>${t[0]}</b>${t[2] ? '<small>آخر المقاعد</small>' : ''}</div>`).join('')}</div></div>`).join('');
   $$('#fmts .times div').forEach(el => el.onclick = () => { S.f = +el.dataset.f; S.ti = +el.dataset.t; renderFmts(); });
-  const f = FMTS[S.f]; $('#selInfo').textContent = `${DAYS[S.day]} · ${f.t[S.ti][0]} · ${f.a}`; $('#selPrice').textContent = fmt(f.p);
+  const f = FMTS[S.f]; $('#selInfo').textContent = `${DAYS[S.day]} · ${f.t[S.ti][0]} · ${f.n}`; $('#selPrice').textContent = fmt(f.p);
 }
 const curTime = () => FMTS[S.f].t[S.ti][0];
 $('#trailerBtn').onclick = () => play(S.movie, true);
 $('#watchBtn').onclick = (e) => { toast('انضاف لقائمتك'); };
 $('#shareBtn').onclick = () => toast('انسخ الرابط وابعته لأصحابك');
-$('#toSeats').onclick = () => { $('#sMovie').textContent = S.movie.t.toUpperCase(); $('#sTime').textContent = curTime(); setPrice(FMTS[S.f].p); resetSeats(); push('seats'); };
+$('#toSeats').onclick = () => { $('#sMovie').textContent = S.movie.ar; $('#sTime').textContent = curTime(); setPrice(FMTS[S.f].p); resetSeats(); push('seats'); };
 
 /* ---------------- seats → snacks ---------------- */
 window.APP = { seatsChosen(list) { S.seats = list.map(s => s.id); openSnacks(); } };
@@ -357,7 +357,7 @@ async function payScene(label, amount, hasTicket, done) {
   camTo(cam, f, 545, 620, 1.3, 0.36);
   if (!hasTicket) { await wait(1800); sc.classList.remove('on'); $('#pCap').innerHTML = 'على كاونتر POPCORN<span>طلبك ظاهر على الشاشات</span>'; done(); return; }
   await wait(700);
-  $('#tkMovie').textContent = S.movie.t.toUpperCase(); $('#tkRef').textContent = 'PR' + (884217 + Math.floor(Math.random() * 900));
+  $('#tkMovie').innerHTML = `${S.movie.ar}<small>${S.movie.t}</small>`; $('#tkRef').textContent = 'PR' + (884217 + Math.floor(Math.random() * 900));
   $('#tkGrid').innerHTML = `<div><span>القاعة</span><b>${4 + S.f}</b></div><div><span>الوقت</span><b>${curTime()}</b></div><div><span>المقاعد</span><b>${S.seats.join(' ')}</b></div>`;
   cam.style.filter = 'blur(3px) brightness(.55)'; $('#tkt').classList.add('up');
   await wait(2000); $('#tkHint').classList.add('on');
@@ -661,3 +661,7 @@ function startTour() { let i = 0; let bar = $('#tourBar'); if (!bar) { bar = doc
   $$('.fov').forEach(o => o.classList.remove('on')); go(); }
 Object.assign(window.__a, { liveDemo, scanDemo, giftDemo, wrapDemo, siriDemo, countryDemo, startTour, setCountry });
 if (new URLSearchParams(location.search).has('tour')) setTimeout(startTour, 9000);
+
+/* solid header on scroll for detail screens */
+$$('.scr').forEach(sc => { const s = sc.querySelector('.scroll'), w = sc.querySelector('.wrap-top'); if (!s || !w) return;
+  s.addEventListener('scroll', () => w.classList.toggle('solid', s.scrollTop > 280), { passive: true }); });
