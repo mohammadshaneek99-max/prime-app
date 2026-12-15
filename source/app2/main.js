@@ -226,8 +226,9 @@ $('#tkClose').onclick = () => tab('tickets');
 function renderTickets() {
   const t = S.ticket;
   $('#tkUp').innerHTML = t ? `<div class="grp"><div class="rentrow" id="openTk"><div style="width:58px;flex:none">${poster(t.m)}</div><div class="tx"><b>${t.m.t}</b><span>${t.branch} · قاعة ${4 + FMTS.indexOf(t.f)}</span><span>${DAYS[t.day]} · <span class="en">${t.time}</span> · <span class="en">${t.seats.join(', ')}</span></span></div><span class="pill ok">جاهزة</span></div></div>`
-    : `<div class="p16 sub" style="text-align:center;margin-top:40px;line-height:1.8">ما عندك تذاكر جاية.<br>اختار فيلم واحجز مقعدك.</div>`;
+    : `<div class="grp" style="margin:24px 16px 0;padding:22px 18px;text-align:center"><div style="font-size:17px;font-weight:600;margin-bottom:6px">لسا ما حجزت إشي</div><div class="sub" style="line-height:1.7;margin-bottom:16px">الليلة بالعبدلي: <span class="en">Sand Kingdom</span> الساعة <span class="en">7:15</span></div><button class="btn pri" id="tkEmptyGo">احجز الليلة</button></div>`;
   $('#tkBadge').style.display = t ? 'grid' : 'none';
+  const g = $('#tkEmptyGo'); if (g) g.onclick = () => quickBook();
   const o = $('#openTk'); if (o) o.onclick = () => { stack.length = 0; stack.push('ticket'); show('ticket'); };
 }
 $$('#tkSeg div').forEach((d, i) => d.onclick = () => { $$('#tkSeg div').forEach(x => x.classList.toggle('on', x === d)); $('#tkUp').style.display = i ? 'none' : ''; $('#tkPast').style.display = i ? '' : 'none'; });

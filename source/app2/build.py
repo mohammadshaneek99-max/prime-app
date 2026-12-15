@@ -51,4 +51,11 @@ h=h.replace('{{imgjson}}',json.dumps(IMG)).replace('{{seatsjson}}',(demo/'seats.
 assert '{{' not in h, set(re.findall(r'\{\{[\w:]+\}\}',h))
 js=re.sub(r'\{\{i:(\w+)\}\}',lambda m:ICON(m).replace('"','\\u0022'),(A/'bundle.js').read_text()).replace('</script','<\\/script')
 h=h.replace('<script>/*APP*/</script>','<script>'+js+'</script>')
+import hashlib,base64 as _b
+AD=A/'a'; AD.mkdir(exist_ok=True)
+for f in AD.glob('*'): f.unlink()
+def _ext(m):
+    data=_b.b64decode(m.group(2)); n=hashlib.sha1(data).hexdigest()[:14]+('.png' if m.group(1)=='png' else '.jpg')
+    (AD/n).write_bytes(data); return 'a/'+n
+h=re.sub(r'data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)',_ext,h)
 out=A/'Prime-Cinemas-App-v2.html'; out.write_text(h); print(out.stat().st_size//1024,'KB')
