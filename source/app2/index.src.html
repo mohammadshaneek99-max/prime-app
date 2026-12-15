@@ -395,6 +395,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 @keyframes sh{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
 
+.walletBtn{width:100%;height:50px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:600 16px Inter,Plex,sans-serif;direction:ltr}
+#walletOv{position:absolute;inset:0;z-index:120;background:rgba(0,0,0,.0);pointer-events:none;transition:background .4s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#walletOv.on{background:rgba(0,0,0,.82);pointer-events:auto;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wpass{width:300px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#2a0d10,#120607);box-shadow:0 30px 80px rgba(0,0,0,.7);transform:translateY(120vh) rotateX(25deg);transition:transform .9s cubic-bezier(.2,.9,.25,1);direction:ltr}
+#walletOv.on .wpass{transform:none}
+.wpass .wh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-family:Mich;letter-spacing:3px;font-size:13px}.wpass .wh i{font-style:normal;color:#E2373C;font-family:Inter;letter-spacing:0;font-size:12px;font-weight:600}
+.wpass .wm{padding:4px 16px 12px}.wpass .wm small{display:block;font-size:10px;color:rgba(255,255,255,.55);letter-spacing:1px}.wpass .wm b{display:block;font:600 22px Inter,sans-serif}
+.wpass .wg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 14px}.wpass .wg small{display:block;font-size:10px;color:rgba(255,255,255,.55)}.wpass .wg b{font:600 16px Inter,sans-serif}
+.wpass .wq{background:#fff;margin:0 auto 16px;width:120px;height:120px;border-radius:8px;display:grid;place-items:center}.wpass .wq canvas{width:104px;height:104px;image-rendering:pixelated}
+.wdone{text-align:center;opacity:0;transform:translateY(10px);transition:all .5s .7s;width:300px}#walletOv.on .wdone{opacity:1;transform:none}
+.wdone b{display:block;font-size:17px;margin-bottom:4px}.wdone span{display:block;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:14px}
 .gangHead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:10px}
 .gangHead .gmv{display:flex;align-items:center;gap:10px;min-width:0}.gangHead .gmv .ph{width:42px;height:42px;border-radius:10px;background-size:cover;flex:none}
 .gangHead .gmv b{display:block;font-size:14px}.gangHead .gmv>div>span{display:block;font-size:11px;color:var(--t2);line-height:1.5}
@@ -728,7 +739,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
   <div class="st-top"></div>
   <div class="nav"><div class="nb" id="tkClose">{{i:close}}</div><div class="nt">تذكرتك</div><div class="nb">{{i:share}}</div></div>
   <div class="pass" id="pass"></div>
-  <div class="awallet">{{i:wallet}} أضف إلى Apple Wallet</div>
+  <div class="p16" style="margin-top:12px"><button class="walletBtn" id="walletBtn"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="5" width="20" height="15" rx="3.5" fill="#fff"/><rect x="2" y="5" width="20" height="5" rx="2" fill="#FF3B30"/><rect x="2" y="8" width="20" height="4" fill="#FFCC00"/><rect x="2" y="11" width="20" height="4" fill="#34C759"/><rect x="2" y="14" width="20" height="6" rx="3" fill="#0A84FF"/></svg><span>أضف إلى Apple Wallet</span></button></div>
   <div class="grp" style="margin-top:12px" id="tkActions">
     <div class="cell"><div class="ic" style="background:#FF9F0A">{{i:bell}}</div><div class="tx"><b>ذكّرني قبل الفيلم بساعة</b><span>مع وقت الطريق من موقعك</span></div><div class="tog on"></div></div>
     <div class="cell" id="cmBtn"><div class="ic" style="background:#1C1C1E;color:#ff5050">{{i:film}}</div><div class="tx"><b>وضع القاعة</b><span>شاشة معتمة وطلب سناك لمقعدك بصمت</span></div></div>
@@ -842,6 +853,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 <div id="toast3"></div>
 <div id="cmode"><button id="cmExit">اطلع من وضع القاعة</button><div class="cmk">CINEMA MODE</div><div class="cms" id="cmSeat">F7</div><div class="cmh" id="cmHall">قاعة 4</div>
 <button id="cmSnack">اطلب سناك لمقعدك بصمت</button><div class="cmt">الشاشة معتّمة والصوت مطفي عشان ما تزعج اللي جنبك</div></div>
+<div id="walletOv"><div class="wpass" id="wPass"></div><div class="wdone" id="wDone"><b>انضافت لـ Apple Wallet</b><span>بتطلعلك عالشاشة المقفولة لما توصل السينما</span><button class="btn pri" id="wOk">تم</button></div></div>
 <div class="sheetx" id="sheetGang"><div class="grab"></div><h4>جيب الشلة</h4>
   <div class="p16 sub" style="text-align:center;margin-bottom:14px">احجز مقاعد جنب بعض، وابعت رابط لصحابك. كل واحد بيدفع حصته من موبايله، والمقاعد محجوزة إلكم 15 دقيقة.</div>
   <div class="grp gangHead"><div class="gmv" id="gMovie"></div><div class="gstep"><span class="gb" id="gMinus">−</span><b class="en" id="gN">4</b><span class="gb" id="gPlus">+</span></div></div>

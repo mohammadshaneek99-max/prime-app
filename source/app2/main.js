@@ -572,3 +572,13 @@ $('#gSend').onclick = () => {
   for (let i = 1; i < GANG.n; i++) GANG.timers.push(setTimeout(() => { GANG.paid.add(i); renderGang(); navigator.vibrate && navigator.vibrate(8); if (GANG.paid.size === GANG.n - 1) toast('الشلة كاملة · التذاكر وصلت لكل واحد'); }, 1800 + i * 1500));
 };
 window.__a.openGang = openGang;
+
+/* ---------------- Apple Wallet pass (demo) ---------------- */
+$('#walletBtn').onclick = () => {
+  const t = S.ticket; if (!t) return;
+  $('#wPass').innerHTML = `<div class="wh"><span>PRIME</span><i>${t.branch.replace('مول', '').trim()}</i></div><div class="wm"><small>MOVIE</small><b>${t.m.t}</b></div>
+    <div class="wg"><div><small>SEAT</small><b>${t.seats.join(', ')}</b></div><div><small>TIME</small><b>${t.time}</b></div><div><small>HALL</small><b>${4 + FMTS.indexOf(t.f)}</b></div></div><div class="wq"><canvas width="29" height="29" id="wqr"></canvas></div>`;
+  qr($('#wqr'), t.ref.length * 991);
+  $('#walletOv').classList.add('on'); navigator.vibrate && navigator.vibrate(10);
+};
+$('#wOk').onclick = () => { $('#walletOv').classList.remove('on'); toast('التذكرة صارت بالمحفظة'); };
