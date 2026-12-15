@@ -13,10 +13,10 @@ def du(p,q=86,maxw=None):
 IMG={k:du(A1/'img'/f'{k}.jpg') for k in ['lobby','floor2','corridor','diamond','hall','art_desert','art_planet','art_city']}
 IMG.update({k:du(A1/'img'/f'{k}.png') for k in ['popcorn','drink','burger','combo']})
 I2=A/'img2'
-for k,f in {'lobby':'lobby_on.jpg','floor2':'floor2.jpg','corridor':'corridor.jpg','lobby_on':'lobby_on.jpg','lobby_off':'lobby_off.jpg','counter2':'counter.jpg'}.items():
+for k,f in {'lobby':'lobby_on.jpg','floor2':'floor2.jpg','corridor':'corridor.jpg','lobby_on':'lobby2_on.jpg','lobby_off':'lobby2_off.jpg','counter2':'counter.jpg'}.items():
     IMG[k]='data:image/jpeg;base64,'+base64.b64encode((I2/f).read_bytes()).decode()
-LAY=json.loads((I2/'layers.json').read_text())
-SIGNS=''.join(f'<img class="sg" data-g="{k.split("_")[0]}" alt="" src="data:image/png;base64,'+base64.b64encode((I2/f'sg_{k}.png').read_bytes()).decode()+f'" style="left:{v[0]}%;top:{v[1]}%;width:{v[2]-v[0]}%;height:{v[3]-v[1]}%">' for k,v in LAY.items())
+LAY=json.loads((I2/'layers2.json').read_text())
+SIGNS=''.join(f'<img class="sg" data-g="{k.split("_")[0]}" alt="" src="data:image/png;base64,'+base64.b64encode((I2/f'sg2_{k}.png').read_bytes()).decode()+f'" style="left:{v[0]}%;top:{v[1]}%;width:{v[2]-v[0]}%;height:{v[3]-v[1]}%">' for k,v in LAY.items())
 IMG['overview']=du(demo/'overview.png',88)
 panos={p.stem:du(p,88) for p in sorted((demo/'pano').glob('*.jpg'))}
 I={'search':'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>','bell':'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',

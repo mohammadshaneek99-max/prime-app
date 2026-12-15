@@ -298,7 +298,8 @@ async function intro() {
   cam.style.transition = 'transform 6.5s cubic-bezier(.25,.1,.25,1)'; camTo(cam, f, 540, 930, 1.16, 0.47);
   const order = ['snacks', 'popcorn', 'grill', 'bev'];
   for (let i = 0; i < order.length; i++) { await wait(i ? 380 : 900); if (introSkip) return; $$(`#iStage .sg[data-g="${order[i]}"]`).forEach(e => e.classList.add('on')); navigator.vibrate && navigator.vibrate(6); }
-  await wait(500); $('#iOn').classList.add('show'); $('#iStreak').classList.add('go');
+  for (const t of ['tv2', 'tv4', 'tv1', 'tv3']) { await wait(260); if (introSkip) return; $$(`#iStage .sg[data-g="${t}"]`).forEach(e => e.classList.add('tvon')); }
+  await wait(700); $('#iOn').classList.add('show'); $('#iStreak').classList.add('go');
   await wait(500); $('#iLogo').classList.add('show');
   await wait(900); $('#iTag').classList.add('show');
   await wait(1700); endIntro();
