@@ -6,3 +6,6 @@ android/.gradle/
 android/build/
 android/app/build/
 *.p8
+node_modules/
+source/app2/bundle.js
+source/app2/Prime-Cinemas-App-v2.html
