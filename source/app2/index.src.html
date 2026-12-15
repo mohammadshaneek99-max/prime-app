@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0E0E10">
 <title>Prime Cinemas</title>
-<style>
+<style>html,body{background:#000!important}body:not(.ready) #app{visibility:hidden}
+
 /*BASE*/
 /* ================= Design system ================= */
 :root{
@@ -501,6 +502,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 #intro .nlogo.show span{opacity:1;letter-spacing:9px}
 #intro.zoom .nlogo{transition:transform 1s cubic-bezier(.7,0,.84,0),opacity .9s ease .1s,filter 1s;transform:scale(5);opacity:0;filter:blur(6px)}
 #intro.zoom .ccam{transition:transform 1s cubic-bezier(.7,0,.84,0),opacity 1s;transform:scale(1.35)!important;opacity:0}
+#intro .vig2{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.8s ease;background:radial-gradient(85% 55% at 50% 62%,rgba(0,0,0,.15),rgba(0,0,0,.85) 70%,#000 100%)}
+#intro.focus .vig2{opacity:1}
+#intro .ccam{transition:filter 1.8s ease}
+#intro.focus .ccam{filter:brightness(.5) saturate(.85)}
+#intro .streak{background:linear-gradient(90deg,transparent,rgba(255,214,160,.9),transparent)!important}
+#intro.focus .logo b{text-shadow:0 0 30px rgba(255,200,140,.35),0 2px 12px rgba(0,0,0,.8)}
+#intro.focus .tagl{color:rgba(255,255,255,.6)}
 #intro .skip{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 54px);left:16px;font-size:13px;color:rgba(255,255,255,.7);padding:6px 12px;border-radius:14px;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 @media (min-width:600px){#intro .skip{top:56px}}
 /* ===== pay at the counter ===== */
@@ -589,6 +597,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .playroute b{position:absolute;z-index:1;bottom:12px;right:14px;font-size:15px}
 .playroute span{position:absolute;z-index:1;bottom:13px;left:14px;font-size:12px;color:rgba(255,255,255,.75);font-family:Inter}
 </style></head><body>
+<div id="intro"><div class="ccam" id="iCam"><div class="cstage" id="iStage"><img class="base" src="{{lobby_off}}" alt=""><img class="onall" id="iOn" src="{{lobby_on}}" alt="">{{signs}}</div></div>
+  <div class="vig"></div><div class="vig2"></div><div class="grain"></div><div class="streak" id="iStreak"></div><div class="fade" id="iFade"></div>
+  <div class="logo" id="iLogo"><b>PRIME</b><span>CINEMAS</span><div class="refl"><b>PRIME</b></div></div>
+  <div class="tagl" id="iTag">أكبر سلسلة سينما في الأردن</div><div class="skip" id="iSkip">تخطّى</div></div>
 <div id="app">
 
 <!-- ================= HOME ================= -->
@@ -828,10 +840,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;str
 <div id="walk"><div id="wStage"></div><div class="look" id="wLook">↔ اسحب أو حرّك موبايلك عشان تتلفّت</div><div class="shade"></div><div class="flash" id="wFlash"></div><div class="spots" id="wSpots"></div>
 <div class="top"><div class="loc"><i></i><div><span id="wLoc">العبدلي مول</span><small id="wSub">PRIME CINEMAS</small></div></div><button class="wbtn" id="wSkip">تخطّى المشي</button></div>
 <button class="wbtn wback" id="wBack">→</button><div class="hint" id="wHint"></div><div class="wpanel" id="wPanel"></div></div>
-<div id="intro"><div class="ccam" id="iCam"><div class="cstage" id="iStage"><img class="base" src="{{lobby_off}}" alt=""><img class="onall" id="iOn" src="{{lobby_on}}" alt="">{{signs}}</div></div>
-  <div class="vig"></div><div class="grain"></div><div class="streak" id="iStreak"></div><div class="fade" id="iFade"></div>
-  <div class="logo" id="iLogo"><b>PRIME</b><span>CINEMAS</span><div class="refl"><b>PRIME</b></div></div>
-  <div class="tagl" id="iTag">أكبر سلسلة سينما في الأردن</div><div class="skip" id="iSkip">تخطّى</div></div>
 <div id="payScene"><div class="ccam" id="pCam"><div class="cstage" id="pStage"><img class="base" src="{{counter2}}" alt="">
   <div class="scrn" id="scr1"><div class="in"></div><div class="scan"></div></div><div class="scrn" id="scr2"><div class="in"></div><div class="scan"></div></div><div class="scrn" id="scr3"><div class="in"></div><div class="scan"></div></div>
   <div class="neon" id="pNeon" style="left:250px;top:480px;width:610px;height:140px"></div><div class="glow" id="pGlow" style="left:500px;top:700px;width:300px;height:320px"></div></div></div>

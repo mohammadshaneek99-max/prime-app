@@ -292,7 +292,10 @@ const wait = (ms) => new Promise(r => setTimeout(r, ms));
 let introSkip = false;
 
 async function intro() {
-  const box = $('#intro'), cam = $('#iCam'); const f = fit($('#iStage'), box);
+  const box = $('#intro'), cam = $('#iCam');
+  await Promise.all([...$$('#iStage img')].map(i => i.decode ? i.decode().catch(() => {}) : 0));
+  document.body.classList.add('ready');
+  const f = fit($('#iStage'), box);
   cam.style.transition = 'none'; camTo(cam, f, 540, 900, 1.0, 0.47);
   await wait(60); $('#iFade').style.opacity = 0;
   cam.style.transition = 'transform 6.5s cubic-bezier(.25,.1,.25,1)'; camTo(cam, f, 540, 930, 1.16, 0.47);
@@ -300,7 +303,7 @@ async function intro() {
   for (let i = 0; i < order.length; i++) { await wait(i ? 380 : 900); if (introSkip) return; $$(`#iStage .sg[data-g="${order[i]}"]`).forEach(e => e.classList.add('on')); navigator.vibrate && navigator.vibrate(6); }
   for (const t of ['tv2', 'tv4', 'tv1', 'tv3']) { await wait(260); if (introSkip) return; $$(`#iStage .sg[data-g="${t}"]`).forEach(e => e.classList.add('tvon')); }
   await wait(700); $('#iOn').classList.add('show'); $('#iStreak').classList.add('go');
-  await wait(500); $('#iLogo').classList.add('show');
+  await wait(500); box.classList.add('focus'); $('#iLogo').classList.add('show');
   await wait(900); $('#iTag').classList.add('show');
   await wait(1700); endIntro();
 }
