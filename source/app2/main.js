@@ -226,9 +226,9 @@ $('#tkClose').onclick = () => tab('tickets');
 function renderTickets() {
   const t = S.ticket;
   $('#tkUp').innerHTML = t ? `<div class="grp"><div class="rentrow" id="openTk"><div style="width:58px;flex:none">${poster(t.m)}</div><div class="tx"><b>${t.m.t}</b><span>${t.branch} · قاعة ${4 + FMTS.indexOf(t.f)}</span><span>${DAYS[t.day]} · <span class="en">${t.time}</span> · <span class="en">${t.seats.join(', ')}</span></span></div><span class="pill ok">جاهزة</span></div></div>`
-    : `<div class="grp" style="margin:24px 16px 0;padding:22px 18px;text-align:center"><div style="font-size:17px;font-weight:600;margin-bottom:6px">لسا ما حجزت إشي</div><div class="sub" style="line-height:1.7;margin-bottom:16px">الليلة بالعبدلي: <span class="en">Sand Kingdom</span> الساعة <span class="en">7:15</span></div><button class="btn pri" id="tkEmptyGo">احجز الليلة</button></div>`;
+    : `<div class="grp" style="margin:24px 16px 0;padding:22px 18px;text-align:center"><div style="font-size:17px;font-weight:600;margin-bottom:6px">لسا ما حجزت إشي</div><div class="sub" style="line-height:1.7;margin-bottom:16px">الليلة بالعبدلي: <span class="en">Sand Kingdom</span> الساعة <span class="en">7:15</span></div><button class="btn pri" id="tkEmptyGo">احجز الليلة</button><button class="btn" id="tkGang" style="margin-top:10px;background:rgba(255,255,255,.08)">جيب الشلة</button></div>`;
   $('#tkBadge').style.display = t ? 'grid' : 'none';
-  const g = $('#tkEmptyGo'); if (g) g.onclick = () => quickBook();
+  const g = $('#tkEmptyGo'); if (g) g.onclick = () => quickBook(); const gg = $('#tkGang'); if (gg) gg.onclick = () => openGang();
   const o = $('#openTk'); if (o) o.onclick = () => { stack.length = 0; stack.push('ticket'); show('ticket'); };
 }
 $$('#tkSeg div').forEach((d, i) => d.onclick = () => { $$('#tkSeg div').forEach(x => x.classList.toggle('on', x === d)); $('#tkUp').style.display = i ? 'none' : ''; $('#tkPast').style.display = i ? '' : 'none'; });
@@ -503,7 +503,7 @@ function buildJourney() {
       ${c.posters ? `<div class="mini">${MOVIES.map((m, k) => `<div data-jm="${k}">${poster(m)}</div>`).join('')}</div>` : ''}
       ${c.cta ? `<button class="cta ${c.cta[2] ? 'red' : ''}" data-ja="${c.cta[1]}">${c.cta[0]}</button>` : ''}</div>`).join('')}
     <div class="scrollhint" id="jHint">اسحب لتدخل السينما</div>
-    <button class="jbook" id="jBook"><div class="ph" style="background-image:url(${MOVIES[0].img});background-position:${MOVIES[0].pos}"></div><div class="tx"><span>الليلة بالعبدلي</span><b>${MOVIES[0].t} · 7:15 · قاعة 4</b></div><i>احجز</i></button></div>`;
+    <button class="jgang" id="jGang">{{i:users}} جيب الشلة</button><button class="jbook" id="jBook"><div class="ph" style="background-image:url(${MOVIES[0].img});background-position:${MOVIES[0].pos}"></div><div class="tx"><span>الليلة بالعبدلي</span><b>${MOVIES[0].t} · 7:15 · قاعة 4</b></div><i>احجز</i></button></div>`;
   const sc = $('#homeScroll'), L = $$('#jour .jl'), C = $$('#jour .jc'), P = $$('#jour .jprog i');
   const size = () => { const vh = sc.clientHeight; j.style.setProperty('--vh', vh + 'px'); j.style.height = (n * vh * .9 + vh) + 'px'; return vh; };
   let vh = size(); addEventListener('resize', () => { vh = size(); upd(); });
@@ -523,7 +523,7 @@ function buildJourney() {
   }
   sc.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); upd();
   JR.forEach(c => { const i = new Image(); i.src = `j/${c.img}.jpg`; });
-  $('#jBook').onclick = quickBook;
+  $('#jBook').onclick = quickBook; $('#jGang').onclick = () => openGang();
   $('#skipJ').onclick = () => sc.scrollTo({ top: j.offsetHeight - 10, behavior: 'smooth' });
   j.addEventListener('click', e => {
     const pm = e.target.closest('[data-jm]'); if (pm) { openMovie(MOVIES[+pm.dataset.jm]); return; }
@@ -549,3 +549,26 @@ $('#passGo').onclick = () => { const p = $('#passPlans .plan.on'); sheet(null, f
 
 intro();
 window.__a = { cinemaMode, quickBook, openWalk, walkTo, closeWalk, film, payScene, endIntro, openMovie: i => openMovie(MOVIES[i]), tab, push, S, openCheckout, openRent: i => openRent(MOVIES[i]), play: i => play(MOVIES[i]), sheet, toSeats: () => $('#toSeats').click() };
+
+/* ---------------- جيب الشلة (group booking) ---------------- */
+const GANG = { n: 4, paid: new Set(), timers: [] };
+const NAMES = ['انت', 'صاحبك 1', 'صاحبك 2', 'صاحبك 3', 'صاحبك 4', 'صاحبك 5', 'صاحبك 6', 'صاحبك 7'];
+function gangSeats(n) { const start = 10 - Math.floor(n / 2); return Array.from({ length: n }, (_, i) => 'H' + (start + i)); }
+function renderGang() {
+  const m = S.movie || MOVIES[0], price = FMTS[S.f || 0].p, seats = gangSeats(GANG.n);
+  $('#gN').textContent = GANG.n;
+  $('#gMovie').innerHTML = `<div class="ph" style="background-image:url(${m.img});background-position:${m.pos}"></div><div><b class="en">${m.t}</b><span>${S.branch} · الليلة <span class="en">7:15</span> · مقاعد <span class="en">${seats[0]}–${seats[seats.length - 1]}</span></span></div>`;
+  $('#gList').innerHTML = seats.map((st, i) => `<div class="cell"><div class="av">${i ? i : 'م'}</div><div class="tx"><b>${NAMES[i]}</b><span>المقعد <span class="en">${st}</span></span></div><span class="gst ${i === 0 ? 'me' : GANG.paid.has(i) ? 'paid' : ''}">${i === 0 ? 'إنت' : GANG.paid.has(i) ? 'دفع ✓' : 'بانتظار الدفع'}</span></div>`).join('');
+  $('#gShare').textContent = fmt(price) + ' د.أ';
+}
+function openGang() { GANG.paid.clear(); GANG.timers.forEach(clearTimeout); renderGang(); sheet('sheetGang'); }
+$('#gMinus').onclick = () => { if (GANG.n > 2) { GANG.n--; renderGang(); } };
+$('#gPlus').onclick = () => { if (GANG.n < 8) { GANG.n++; renderGang(); } };
+$('#gSend').onclick = () => {
+  const m = S.movie || MOVIES[0], seats = gangSeats(GANG.n);
+  const txt = `يلا عالسينما 🎬\n${m.t} · برايم ${S.branch} · الليلة 7:15\nحجزتلك مقعد جنبنا (${seats.slice(1).join('، ')}). ادفع حصتك ${fmt(FMTS[S.f || 0].p)} د.أ من الرابط خلال 15 دقيقة:\nhttps://mohammadshaneek99-max.github.io/prime-app/`;
+  const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(txt); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  toast('انبعثت الدعوة · بنستنى صحابك يدفعوا');
+  for (let i = 1; i < GANG.n; i++) GANG.timers.push(setTimeout(() => { GANG.paid.add(i); renderGang(); navigator.vibrate && navigator.vibrate(8); if (GANG.paid.size === GANG.n - 1) toast('الشلة كاملة · التذاكر وصلت لكل واحد'); }, 1800 + i * 1500));
+};
+window.__a.openGang = openGang;
